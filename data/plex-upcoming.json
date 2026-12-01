@@ -1,17 +1,16 @@
 [
   {
-    "title": "Resident Evil",
-    "plex_release": "3 novembre 2026",
-    "tmdb_id": 1423191,
-    "poster_path": "/pICoWjcKSet6sA3yzxOkP8ChwYI.jpg",
-    "original_title": "Resident Evil",
-    "cinema_date": "16 septembre 2026",
-    "vote_average": 7.5,
-    "vote_count": 2680,
+    "title": "Street Fighter",
+    "plex_release": "1 décembre 2026",
+    "tmdb_id": 1153576,
+    "poster_path": "/k53HHxQ4rQG0dME6nsofii3QNS7.jpg",
+    "original_title": "Street Fighter",
+    "cinema_date": "13 octobre 2026",
+    "vote_average": 6.4,
+    "vote_count": 451,
     "genres": [
-      "Horreur",
-      "Science-Fiction",
-      "Aventure"
+      "Action",
+      "Fantastique"
     ],
     "is_french": false,
     "source": "officielle-us",
@@ -23,21 +22,19 @@
       ]
     },
     "tier": "blockbuster",
-    "lead_studio": "Columbia Pictures"
+    "lead_studio": null
   },
   {
-    "title": "Primetime",
-    "plex_release": "3 novembre 2026",
-    "tmdb_id": 1375441,
-    "poster_path": "/8W69bkus937B2OzJapRmw2uY42s.jpg",
-    "original_title": "Primetime",
-    "cinema_date": "23 septembre 2026",
+    "title": "Englouti",
+    "plex_release": "1 décembre 2026",
+    "tmdb_id": 1255833,
+    "poster_path": "/oHTsnadFChkOPfp86qneV4ZpcEM.jpg",
+    "original_title": "Whalefall",
+    "cinema_date": "14 octobre 2026",
     "vote_average": 6.7,
-    "vote_count": 523,
+    "vote_count": 183,
     "genres": [
-      "Thriller",
-      "Drame",
-      "Crime"
+      "Thriller"
     ],
     "is_french": false,
     "source": "officielle-us",
@@ -49,16 +46,217 @@
       ]
     },
     "tier": "mid",
-    "lead_studio": "A24"
+    "lead_studio": "20th Century Studios"
   },
   {
-    "title": "Microstar",
-    "plex_release": "5 novembre 2026",
-    "tmdb_id": 1482377,
-    "poster_path": "/3Fvq4Lwve1hGM9BepqarlZLLEvN.jpg",
-    "original_title": "Microstar",
-    "cinema_date": "8 juillet 2026",
+    "title": "La bola negra",
+    "plex_release": "2 décembre 2026",
+    "tmdb_id": 1422041,
+    "poster_path": "/ttsFxxHKwCHrtAGJt58rpNqHdFw.jpg",
+    "original_title": "La bola negra",
+    "cinema_date": "16 décembre 2026",
+    "vote_average": 7.9,
+    "vote_count": 280,
+    "genres": [
+      "Drame",
+      "Guerre"
+    ],
+    "is_french": false,
+    "source": "officielle-us",
+    "confidence": {
+      "level": "high",
+      "score": 0.82,
+      "sources": [
+        "officielle-us"
+      ]
+    },
+    "tier": "mid",
+    "lead_studio": null
+  },
+  {
+    "title": "Les Gendarmes",
+    "plex_release": "3 décembre 2026",
+    "tmdb_id": 1472287,
+    "poster_path": "/uKT4GBfWmEm1SQYHA68j1M8ZDJj.jpg",
+    "original_title": "Les Gendarmes",
+    "cinema_date": "5 août 2026",
+    "vote_average": 5.1,
+    "vote_count": 7,
+    "genres": [
+      "Comédie"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "Clayface",
+    "plex_release": "5 décembre 2026",
+    "tmdb_id": 1400940,
+    "poster_path": "/87MCmGEJHWg8cc1Ha0rUeEybBWG.jpg",
+    "original_title": "Clayface",
+    "cinema_date": "21 octobre 2026",
+    "vote_average": 7.4,
+    "vote_count": 519,
+    "genres": [
+      "Horreur",
+      "Thriller",
+      "Science-Fiction"
+    ],
+    "is_french": false,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "blockbuster",
+    "lead_studio": null
+  },
+  {
+    "title": "Wildwood : La prophétie de la forêt",
+    "plex_release": "8 décembre 2026",
+    "tmdb_id": 791523,
+    "poster_path": "/shb3OmIQACcqhRvIcXuba26cP0l.jpg",
+    "original_title": "Wildwood",
+    "cinema_date": "9 décembre 2026",
+    "vote_average": 8.5,
+    "vote_count": 342,
+    "genres": [
+      "Animation",
+      "Aventure",
+      "Fantastique"
+    ],
+    "is_french": false,
+    "source": "officielle-us",
+    "confidence": {
+      "level": "high",
+      "score": 0.82,
+      "sources": [
+        "officielle-us"
+      ]
+    },
+    "tier": "blockbuster",
+    "lead_studio": null
+  },
+  {
+    "title": "Un grand raccourci",
+    "plex_release": "10 décembre 2026",
+    "tmdb_id": 1683079,
+    "poster_path": "/xh0ahWLy5tEUdrI4sdI4FCJ8sKH.jpg",
+    "original_title": "Un grand raccourci",
+    "cinema_date": "12 août 2026",
     "vote_average": 7,
+    "vote_count": 14,
+    "genres": [
+      "Comédie",
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "Tombé du ciel",
+    "plex_release": "10 décembre 2026",
+    "tmdb_id": 1564831,
+    "poster_path": "/gOnDCEcVrLGXZQPmJGZvCPDHPc0.jpg",
+    "original_title": "Tombé du ciel",
+    "cinema_date": "12 août 2026",
+    "vote_average": 6.2,
+    "vote_count": 36,
+    "genres": [
+      "Comédie",
+      "Familial"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "Chicas tristes",
+    "plex_release": "10 décembre 2026",
+    "tmdb_id": 1536433,
+    "poster_path": "/tBmuURPrzxck9wAe6sRbuGe7kPn.jpg",
+    "original_title": "Chicas tristes",
+    "cinema_date": "12 août 2026",
+    "vote_average": 7,
+    "vote_count": 11,
+    "genres": [
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "In Waves",
+    "plex_release": "11 décembre 2026",
+    "tmdb_id": 947502,
+    "poster_path": "/3Tv7InnAULXTS76B7apoZ5oYJXD.jpg",
+    "original_title": "In Waves",
+    "cinema_date": "1 juillet 2026",
+    "vote_average": 7.3,
+    "vote_count": 41,
+    "genres": [
+      "Animation",
+      "Romance",
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "officielle-us",
+    "confidence": {
+      "level": "high",
+      "score": 0.82,
+      "sources": [
+        "officielle-us"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "La Nirvana",
+    "plex_release": "17 décembre 2026",
+    "tmdb_id": 1566470,
+    "poster_path": "/lBmbAFiK0xOL6lUZLUCs0KQDBm1.jpg",
+    "original_title": "La Nirvana",
+    "cinema_date": "19 août 2026",
+    "vote_average": 5.5,
     "vote_count": 5,
     "genres": [
       "Comédie"
@@ -76,196 +274,20 @@
     "lead_studio": null
   },
   {
-    "title": "La Chaleur",
-    "plex_release": "5 novembre 2026",
-    "tmdb_id": 1492288,
-    "poster_path": "/42uouj30D7oPf8sPY6ids5QDf55.jpg",
-    "original_title": "La Chaleur",
-    "cinema_date": "8 juillet 2026",
+    "title": "L'Inconnue",
+    "plex_release": "24 décembre 2026",
+    "tmdb_id": 1182935,
+    "poster_path": "/y2T0tVfF0AHGYo2Bw3C5CkhlS5Y.jpg",
+    "original_title": "L'Inconnue",
+    "cinema_date": "26 août 2026",
     "vote_average": 6.1,
-    "vote_count": 26,
+    "vote_count": 20,
     "genres": [
       "Drame",
-      "Thriller"
+      "Mystère",
+      "Horreur"
     ],
     "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
-    "title": "Heart of the Beast",
-    "plex_release": "10 novembre 2026",
-    "tmdb_id": 1263337,
-    "poster_path": "/4t1ASmI2IQEAoO8hirEGQ6nMEib.jpg",
-    "original_title": "Heart of the Beast",
-    "cinema_date": "23 septembre 2026",
-    "vote_average": 7.9,
-    "vote_count": 1331,
-    "genres": [
-      "Aventure",
-      "Thriller"
-    ],
-    "is_french": false,
-    "source": "officielle-us",
-    "confidence": {
-      "level": "high",
-      "score": 0.82,
-      "sources": [
-        "officielle-us"
-      ]
-    },
-    "tier": "blockbuster",
-    "lead_studio": "Paramount Pictures"
-  },
-  {
-    "title": "Comète",
-    "plex_release": "12 novembre 2026",
-    "tmdb_id": 1715709,
-    "poster_path": "/vIlV0GgQqa39aDG90hfOgdsAdLr.jpg",
-    "original_title": "Comète",
-    "cinema_date": "15 juillet 2026",
-    "vote_average": 5.3,
-    "vote_count": 6,
-    "genres": [
-      "Drame"
-    ],
-    "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
-    "title": "L'Odyssée",
-    "plex_release": "17 novembre 2026",
-    "tmdb_id": 1368337,
-    "poster_path": "/jKf0p3fhO893ROvRuvuSDsZSvK6.jpg",
-    "original_title": "The Odyssey",
-    "cinema_date": "15 juillet 2026",
-    "vote_average": 8,
-    "vote_count": 5664,
-    "genres": [
-      "Aventure",
-      "Action",
-      "Fantastique"
-    ],
-    "is_french": false,
-    "source": "officielle-us",
-    "confidence": {
-      "level": "high",
-      "score": 0.88,
-      "sources": [
-        "officielle-us",
-        "maxblizz"
-      ]
-    },
-    "tier": "blockbuster",
-    "lead_studio": "Universal Pictures"
-  },
-  {
-    "title": "De la Comédie-Française",
-    "plex_release": "19 novembre 2026",
-    "tmdb_id": 1496491,
-    "poster_path": "/tmfj0vwLuFRPeyGXWAYCyZ2zxHQ.jpg",
-    "original_title": "De la Comédie-Française",
-    "cinema_date": "22 juillet 2026",
-    "vote_average": 6.7,
-    "vote_count": 125,
-    "genres": [
-      "Comédie"
-    ],
-    "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
-    "title": "La Fille dans les nuages",
-    "plex_release": "19 novembre 2026",
-    "tmdb_id": 1151265,
-    "poster_path": "/mWv4HUYAUkjLAPnmkiyoCU2cx0Q.jpg",
-    "original_title": "La Fille dans les nuages",
-    "cinema_date": "22 juillet 2026",
-    "vote_average": 8,
-    "vote_count": 1,
-    "genres": [
-      "Animation",
-      "Aventure",
-      "Fantastique"
-    ],
-    "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
-    "title": "Digger",
-    "plex_release": "22 novembre 2026",
-    "tmdb_id": 1248832,
-    "poster_path": "/gPCCGMQCrrMNM3mR3vqIdbdJxJ5.jpg",
-    "original_title": "Digger",
-    "cinema_date": "28 septembre 2026",
-    "vote_average": 7.5,
-    "vote_count": 543,
-    "genres": [
-      "Comédie",
-      "Drame"
-    ],
-    "is_french": false,
-    "source": "studio-mapped",
-    "confidence": {
-      "level": "medium",
-      "score": 0.62,
-      "sources": [
-        "studio-mapped"
-      ]
-    },
-    "tier": "blockbuster",
-    "lead_studio": "Warner Bros. Pictures"
-  },
-  {
-    "title": "Spider-Man : Brand New Day",
-    "plex_release": "26 novembre 2026",
-    "tmdb_id": 969681,
-    "poster_path": "/6OEtkkzoyusZDm2uMJojlWZSLR9.jpg",
-    "original_title": "Spider-Man: Brand New Day",
-    "cinema_date": "29 juillet 2026",
-    "vote_average": 8.5,
-    "vote_count": 7221,
-    "genres": [
-      "Science-Fiction",
-      "Action",
-      "Aventure"
-    ],
-    "is_french": false,
     "source": "officielle-fr",
     "confidence": {
       "level": "high",
@@ -274,18 +296,18 @@
         "officielle-fr"
       ]
     },
-    "tier": "blockbuster",
-    "lead_studio": "Marvel Studios"
+    "tier": "niche",
+    "lead_studio": null
   },
   {
-    "title": "Le Triangle d'or",
-    "plex_release": "26 novembre 2026",
-    "tmdb_id": 1466662,
-    "poster_path": "/gKuRnWDee2OvvzdQf1kI4vqcnhq.jpg",
-    "original_title": "Le Triangle d'or",
-    "cinema_date": "29 juillet 2026",
-    "vote_average": 6.8,
-    "vote_count": 26,
+    "title": "La Frappe",
+    "plex_release": "31 décembre 2026",
+    "tmdb_id": 1437948,
+    "poster_path": "/aAdoRQO0szrDQC6H3nL4nyJHZ7a.jpg",
+    "original_title": "La Frappe",
+    "cinema_date": "2 septembre 2026",
+    "vote_average": 7.1,
+    "vote_count": 15,
     "genres": [
       "Drame"
     ],
@@ -302,17 +324,16 @@
     "lead_studio": null
   },
   {
-    "title": "Les matins merveilleux",
-    "plex_release": "26 novembre 2026",
-    "tmdb_id": 1000135,
-    "poster_path": "/hZlmladO4eUrkdwcEn8nfDTFtQa.jpg",
-    "original_title": "Les matins merveilleux",
-    "cinema_date": "29 juillet 2026",
-    "vote_average": 5.8,
-    "vote_count": 10,
+    "title": "La Dernière Patiente",
+    "plex_release": "31 décembre 2026",
+    "tmdb_id": 1084815,
+    "poster_path": "/qnupAunP3yOuhLN6qPJ6uh5K3Zi.jpg",
+    "original_title": "La Dernière Patiente",
+    "cinema_date": "2 septembre 2026",
+    "vote_average": 6.5,
+    "vote_count": 12,
     "genres": [
-      "Romance",
-      "Comédie"
+      "Drame"
     ],
     "is_french": true,
     "source": "prédite",
