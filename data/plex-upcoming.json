@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.4,
-    "vote_count": 506,
+    "vote_count": 523,
     "genres": [
       "Action",
       "Fantastique"
@@ -31,8 +31,8 @@
     "poster_path": "/oHTsnadFChkOPfp86qneV4ZpcEM.jpg",
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
-    "vote_average": 7.2,
-    "vote_count": 278,
+    "vote_average": 7.1,
+    "vote_count": 303,
     "genres": [
       "Thriller"
     ],
@@ -56,7 +56,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 287,
+    "vote_count": 289,
     "genres": [
       "Drame",
       "Guerre"
@@ -105,7 +105,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.5,
-    "vote_count": 581,
+    "vote_count": 596,
     "genres": [
       "Horreur",
       "Thriller",
@@ -131,7 +131,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.5,
-    "vote_count": 347,
+    "vote_count": 348,
     "genres": [
       "Animation",
       "Aventure",
@@ -277,7 +277,7 @@
     "title": "Digger",
     "plex_release": "29 décembre 2026",
     "tmdb_id": 1248832,
-    "poster_path": "/gPCCGMQCrrMNM3mR3vqIdbdJxJ5.jpg",
+    "poster_path": "/hw3MKgKWk9ZtpsyI3yX8qALXvF.jpg",
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.5,
@@ -298,6 +298,32 @@
     },
     "tier": "blockbuster",
     "lead_studio": "Warner Bros. Pictures"
+  },
+  {
+    "title": "Hunger Games : Lever de soleil sur la moisson",
+    "plex_release": "29 décembre 2026",
+    "tmdb_id": 1300968,
+    "poster_path": "/y7ERc0si7ofoInHxf7D9l3s7JpQ.jpg",
+    "original_title": "The Hunger Games: Sunrise on the Reaping",
+    "cinema_date": "18 novembre 2026",
+    "vote_average": 7.7,
+    "vote_count": 558,
+    "genres": [
+      "Science-Fiction",
+      "Action",
+      "Aventure"
+    ],
+    "is_french": false,
+    "source": "maxblizz",
+    "confidence": {
+      "level": "medium",
+      "score": 0.7,
+      "sources": [
+        "maxblizz"
+      ]
+    },
+    "tier": "blockbuster",
+    "lead_studio": "Lionsgate"
   },
   {
     "title": "La Frappe",
