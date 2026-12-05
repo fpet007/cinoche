@@ -682,7 +682,7 @@ function buildMaxblizzListUrls() {
 }
 
 async function fetchMaxblizzReleases() {
-  const PARSER_VERSION = 4; // 🔧 v8.7 : suffixe optionnel (slugs "-vod-release-date" nus) → invalide le cache
+  const PARSER_VERSION = 5; // 🔧 v8.7 : suffixe optionnel (slugs "-vod-release-date" nus) → invalide le cache
   const cache = loadMaxblizzCache();
   const cacheValid = cache._parserVersion === PARSER_VERSION;
   // Les articles déjà fetchés restent réutilisables même après changement de
@@ -735,7 +735,7 @@ async function fetchMaxblizzReleases() {
     for (const [url, slug] of articles) {
       let articleData;
       const cached = articleCache[url];
-      const cachedFresh = cached && (Date.now() - cached._cachedAt) / 3600000 < 24 * 7;
+      const cachedFresh = cached && cached._v === 2 && !cached.error && (Date.now() - cached._cachedAt) / 3600000 < 24 * 7; // v8.7 : _v=2 invalide les anciennes dates mal extraites ; les erreurs ne restent plus en cache 7 j
 
       if (cachedFresh) {
         articleData = { ...cached, slug };
@@ -748,14 +748,20 @@ async function fetchMaxblizzReleases() {
             `(?:<strong>|\\*\\*)\\s*${datePart}\\s*(?:</strong>|\\*\\*)`, 'gi'
           );
           const contextDateRegex = new RegExp(
-            `(?:starting|available\\s+(?:on|to)|rent\\s+(?:on|it)|buy\\s+(?:on|it)|arrives?\\s+on|arriving\\s+on|release\\s+date\\s+(?:is|will\\s+be))\\s+${datePart}`,
+            `(?:starting|available\\s+(?:on|to)|rent\\s+(?:on|it)|buy\\s+(?:on|it)|arrives?\\s+on|arriving\\s+on|release\\s+date\\s+(?:is|will\\s+be))\\s+(?:<strong>|\\*\\*)?\\s*${datePart}`,
             'gi'
           );
           const body = html.length > 3000 ? html.slice(2000) : html;
           const candidates = [];
           let dm;
+          // v8.7 : on ignore les dates en gras qui décrivent la sortie EN SALLE
+          // (ex: "released in the United States by Paramount on **November 13, 2026**"),
+          // sinon la date de sortie cinéma (la plus ancienne) écrase la date VOD.
+          const THEATRICAL_CTX = /theat|released|premiere|box office|opened|grossed/i;
           while ((dm = strongDateRegex.exec(body)) !== null) {
-            candidates.push({ src: 'strong', date: new Date(`${dm[1]} ${dm[2]}, ${dm[3]} 12:00:00 UTC`) });
+            const before = body.slice(Math.max(0, dm.index - 160), dm.index);
+            if (THEATRICAL_CTX.test(before)) continue;
+            candidates.push({ src: 'strong', idx: dm.index, date: new Date(`${dm[1]} ${dm[2]}, ${dm[3]} 12:00:00 UTC`) });
           }
           while ((dm = contextDateRegex.exec(body)) !== null) {
             candidates.push({ src: 'context', date: new Date(`${dm[1]} ${dm[2]}, ${dm[3]} 12:00:00 UTC`) });
@@ -768,9 +774,10 @@ async function fetchMaxblizzReleases() {
           let chosenDate = null;
           const strongs  = valid.filter((c) => c.src === 'strong');
           const contexts = valid.filter((c) => c.src === 'context');
-          if (strongs.length > 0)       chosenDate = strongs.sort((a, b) => a.date - b.date)[0].date;
-          else if (contexts.length > 0) chosenDate = contexts.sort((a, b) => a.date - b.date)[0].date;
-          articleData = { _cachedAt: Date.now(), date: chosenDate ? chosenDate.toISOString() : null, slug };
+          // v8.7 : le contexte VOD explicite ("starting/available on …") prime sur le gras brut
+          if (contexts.length > 0)      chosenDate = contexts.sort((a, b) => a.date - b.date)[0].date;
+          else if (strongs.length > 0)  chosenDate = strongs.sort((a, b) => a.idx - b.idx)[0].date;
+          articleData = { _cachedAt: Date.now(), _v: 2, date: chosenDate ? chosenDate.toISOString() : null, slug };
           fetched++;
         } catch (err) {
           articleData = { _cachedAt: Date.now(), date: null, slug, error: err.message };
