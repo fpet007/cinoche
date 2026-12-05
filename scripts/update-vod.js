@@ -670,7 +670,7 @@ async function tmdbSearchByTitle(title, year = null) {
  * un mot-clé (vod/digital) dans le titre.
  */
 function buildMaxblizzLinkRegex() {
-  return /href="(https:\/\/maxblizz\.com\/([a-z0-9-]+?)-(?:vod|digital|streaming)-release-date-(?:revealed|confirmed|announced|set|update[sd]?)\/?)"/gi;
+  return /href="(https:\/\/maxblizz\.com\/([a-z0-9-]+?)-(?:vod|digital|streaming)-release-date(?:-(?:revealed|confirmed|announced|set|update[sd]?))?\/?)"/gi;
 }
 
 function buildMaxblizzListUrls() {
@@ -682,7 +682,7 @@ function buildMaxblizzListUrls() {
 }
 
 async function fetchMaxblizzReleases() {
-  const PARSER_VERSION = 3; // 🔧 v8.6 : nouveau regex de liste → invalide le cache
+  const PARSER_VERSION = 4; // 🔧 v8.7 : suffixe optionnel (slugs "-vod-release-date" nus) → invalide le cache
   const cache = loadMaxblizzCache();
   const cacheValid = cache._parserVersion === PARSER_VERSION;
   // Les articles déjà fetchés restent réutilisables même après changement de
