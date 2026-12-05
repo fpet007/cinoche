@@ -16,9 +16,10 @@
     "source": "officielle-us",
     "confidence": {
       "level": "high",
-      "score": 0.82,
+      "score": 0.88,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "maxblizz"
       ]
     },
     "tier": "blockbuster",
@@ -324,6 +325,31 @@
     },
     "tier": "blockbuster",
     "lead_studio": "Lionsgate"
+  },
+  {
+    "title": "Scrooge",
+    "plex_release": "29 décembre 2026",
+    "tmdb_id": 1567605,
+    "poster_path": "/nc4imzy22Le6FG2zF4frq4xsHan.jpg",
+    "original_title": "Ebenezer",
+    "cinema_date": "11 novembre 2026",
+    "vote_average": 7.5,
+    "vote_count": 257,
+    "genres": [
+      "Fantastique",
+      "Comédie"
+    ],
+    "is_french": false,
+    "source": "maxblizz",
+    "confidence": {
+      "level": "medium",
+      "score": 0.7,
+      "sources": [
+        "maxblizz"
+      ]
+    },
+    "tier": "mid",
+    "lead_studio": "Paramount Pictures"
   },
   {
     "title": "La Frappe",
