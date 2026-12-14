@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.5,
-    "vote_count": 664,
+    "vote_count": 673,
     "genres": [
       "Action",
       "Fantastique"
@@ -33,7 +33,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 486,
+    "vote_count": 500,
     "genres": [
       "Thriller"
     ],
@@ -57,7 +57,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 336,
+    "vote_count": 349,
     "genres": [
       "Drame",
       "Guerre"
@@ -131,7 +131,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 993,
+    "vote_count": 1037,
     "genres": [
       "Horreur",
       "Thriller",
@@ -157,11 +157,11 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 426,
+    "vote_count": 457,
     "genres": [
       "Animation",
-      "Aventure",
-      "Fantastique"
+      "Fantastique",
+      "Aventure"
     ],
     "is_french": false,
     "source": "officielle-us",
@@ -183,7 +183,7 @@
     "original_title": "Tombé du ciel",
     "cinema_date": "12 août 2026",
     "vote_average": 6.1,
-    "vote_count": 43,
+    "vote_count": 45,
     "genres": [
       "Comédie",
       "Familial"
@@ -256,8 +256,8 @@
     "poster_path": "/3Tv7InnAULXTS76B7apoZ5oYJXD.jpg",
     "original_title": "In Waves",
     "cinema_date": "1 juillet 2026",
-    "vote_average": 7.4,
-    "vote_count": 43,
+    "vote_average": 7.3,
+    "vote_count": 45,
     "genres": [
       "Animation",
       "Drame",
@@ -283,7 +283,7 @@
     "original_title": "Spider-Man: Brand New Day",
     "cinema_date": "29 juillet 2026",
     "vote_average": 8.4,
-    "vote_count": 7550,
+    "vote_count": 7580,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -326,6 +326,32 @@
     "lead_studio": null
   },
   {
+    "title": "Wild Horse Nine",
+    "plex_release": "19 décembre 2026",
+    "tmdb_id": 891621,
+    "poster_path": "/hnBtud9vLr9arsUW8nxrzIz2uA4.jpg",
+    "original_title": "Wild Horse Nine",
+    "cinema_date": "4 novembre 2026",
+    "vote_average": 7.9,
+    "vote_count": 416,
+    "genres": [
+      "Comédie",
+      "Crime",
+      "Thriller"
+    ],
+    "is_french": false,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "mid",
+    "lead_studio": null
+  },
+  {
     "title": "Le Chat Chapeauté",
     "plex_release": "22 décembre 2026",
     "tmdb_id": 1117898,
@@ -333,7 +359,7 @@
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
     "vote_average": 7.3,
-    "vote_count": 49,
+    "vote_count": 50,
     "genres": [
       "Animation",
       "Fantastique",
@@ -390,7 +416,8 @@
     "vote_count": 566,
     "genres": [
       "Comédie",
-      "Drame"
+      "Drame",
+      "Science-Fiction"
     ],
     "is_french": false,
     "source": "officielle-us",
@@ -412,7 +439,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 691,
+    "vote_count": 714,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -438,7 +465,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 316,
+    "vote_count": 325,
     "genres": [
       "Fantastique",
       "Comédie"
