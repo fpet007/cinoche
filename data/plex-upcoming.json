@@ -6,8 +6,8 @@
     "poster_path": "/k53HHxQ4rQG0dME6nsofii3QNS7.jpg",
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
-    "vote_average": 6.5,
-    "vote_count": 713,
+    "vote_average": 6.6,
+    "vote_count": 721,
     "genres": [
       "Action",
       "Fantastique"
@@ -33,7 +33,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 525,
+    "vote_count": 531,
     "genres": [
       "Thriller"
     ],
@@ -57,7 +57,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 378,
+    "vote_count": 389,
     "genres": [
       "Drame",
       "Guerre"
@@ -131,7 +131,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1156,
+    "vote_count": 1178,
     "genres": [
       "Horreur",
       "Thriller",
@@ -157,7 +157,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 521,
+    "vote_count": 527,
     "genres": [
       "Animation",
       "Fantastique",
@@ -276,32 +276,6 @@
     "lead_studio": null
   },
   {
-    "title": "Spider-Man : Brand New Day",
-    "plex_release": "15 décembre 2026",
-    "tmdb_id": 969681,
-    "poster_path": "/6OEtkkzoyusZDm2uMJojlWZSLR9.jpg",
-    "original_title": "Spider-Man: Brand New Day",
-    "cinema_date": "29 juillet 2026",
-    "vote_average": 8.4,
-    "vote_count": 7686,
-    "genres": [
-      "Science-Fiction",
-      "Action",
-      "Aventure"
-    ],
-    "is_french": false,
-    "source": "maxblizz",
-    "confidence": {
-      "level": "medium",
-      "score": 0.7,
-      "sources": [
-        "maxblizz"
-      ]
-    },
-    "tier": "blockbuster",
-    "lead_studio": "Marvel Studios"
-  },
-  {
     "title": "La Nirvana",
     "plex_release": "17 décembre 2026",
     "tmdb_id": 1566470,
@@ -333,7 +307,7 @@
     "original_title": "Wild Horse Nine",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.9,
-    "vote_count": 432,
+    "vote_count": 435,
     "genres": [
       "Comédie",
       "Crime",
@@ -359,7 +333,7 @@
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
     "vote_average": 7.3,
-    "vote_count": 51,
+    "vote_count": 56,
     "genres": [
       "Animation",
       "Fantastique",
@@ -387,7 +361,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1474,
+    "vote_count": 1475,
     "genres": [
       "Aventure",
       "Animation",
@@ -441,7 +415,7 @@
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.5,
-    "vote_count": 575,
+    "vote_count": 577,
     "genres": [
       "Comédie",
       "Drame",
@@ -463,11 +437,11 @@
     "title": "Hunger Games : Lever de soleil sur la moisson",
     "plex_release": "29 décembre 2026",
     "tmdb_id": 1300968,
-    "poster_path": "/7w6v7FHdTbxuKqAPiMqKxEq8hro.jpg",
+    "poster_path": "/lDzaqRQC9IlglkygLxZaJFBm6vB.jpg",
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 767,
+    "vote_count": 775,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -493,7 +467,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 338,
+    "vote_count": 345,
     "genres": [
       "Fantastique",
       "Comédie"
