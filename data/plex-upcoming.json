@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.6,
-    "vote_count": 728,
+    "vote_count": 733,
     "genres": [
       "Action",
       "Fantastique"
@@ -33,7 +33,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 539,
+    "vote_count": 543,
     "genres": [
       "Thriller"
     ],
@@ -56,8 +56,8 @@
     "poster_path": "/ttsFxxHKwCHrtAGJt58rpNqHdFw.jpg",
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
-    "vote_average": 7.8,
-    "vote_count": 396,
+    "vote_average": 7.7,
+    "vote_count": 405,
     "genres": [
       "Drame",
       "Guerre"
@@ -131,7 +131,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1209,
+    "vote_count": 1223,
     "genres": [
       "Horreur",
       "Thriller",
@@ -157,7 +157,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 539,
+    "vote_count": 546,
     "genres": [
       "Animation",
       "Fantastique",
@@ -183,10 +183,34 @@
     "original_title": "Tombé du ciel",
     "cinema_date": "12 août 2026",
     "vote_average": 6.1,
-    "vote_count": 50,
+    "vote_count": 52,
     "genres": [
       "Comédie",
       "Familial"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "Chicas tristes",
+    "plex_release": "10 décembre 2026",
+    "tmdb_id": 1536433,
+    "poster_path": "/tBmuURPrzxck9wAe6sRbuGe7kPn.jpg",
+    "original_title": "Chicas tristes",
+    "cinema_date": "12 août 2026",
+    "vote_average": 7,
+    "vote_count": 12,
+    "genres": [
+      "Drame"
     ],
     "is_french": true,
     "source": "prédite",
@@ -211,30 +235,6 @@
     "vote_count": 17,
     "genres": [
       "Comédie",
-      "Drame"
-    ],
-    "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
-    "title": "Chicas tristes",
-    "plex_release": "10 décembre 2026",
-    "tmdb_id": 1536433,
-    "poster_path": "/tBmuURPrzxck9wAe6sRbuGe7kPn.jpg",
-    "original_title": "Chicas tristes",
-    "cinema_date": "12 août 2026",
-    "vote_average": 7,
-    "vote_count": 12,
-    "genres": [
       "Drame"
     ],
     "is_french": true,
@@ -283,7 +283,7 @@
     "original_title": "La Nirvana",
     "cinema_date": "19 août 2026",
     "vote_average": 5.5,
-    "vote_count": 6,
+    "vote_count": 7,
     "genres": [
       "Comédie"
     ],
@@ -307,7 +307,7 @@
     "original_title": "Wild Horse Nine",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.9,
-    "vote_count": 438,
+    "vote_count": 439,
     "genres": [
       "Comédie",
       "Crime",
@@ -329,11 +329,11 @@
     "title": "Le Chat Chapeauté",
     "plex_release": "22 décembre 2026",
     "tmdb_id": 1117898,
-    "poster_path": "/jBcFgdERUGw0au9fYZc5X9M8Dfs.jpg",
+    "poster_path": "/kTy1Asauh2q11X3WlZUY46UHAfg.jpg",
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
     "vote_average": 7.1,
-    "vote_count": 60,
+    "vote_count": 66,
     "genres": [
       "Animation",
       "Fantastique",
@@ -361,7 +361,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1481,
+    "vote_count": 1483,
     "genres": [
       "Aventure",
       "Animation",
@@ -441,7 +441,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 779,
+    "vote_count": 786,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -467,7 +467,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 360,
+    "vote_count": 367,
     "genres": [
       "Fantastique",
       "Comédie"
