@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.6,
-    "vote_count": 733,
+    "vote_count": 736,
     "genres": [
       "Action",
       "Fantastique"
@@ -33,9 +33,11 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 543,
+    "vote_count": 549,
     "genres": [
-      "Thriller"
+      "Thriller",
+      "Drame",
+      "Horreur"
     ],
     "is_french": false,
     "source": "officielle-us",
@@ -56,8 +58,8 @@
     "poster_path": "/ttsFxxHKwCHrtAGJt58rpNqHdFw.jpg",
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
-    "vote_average": 7.7,
-    "vote_count": 405,
+    "vote_average": 7.8,
+    "vote_count": 408,
     "genres": [
       "Drame",
       "Guerre"
@@ -131,7 +133,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1223,
+    "vote_count": 1250,
     "genres": [
       "Horreur",
       "Thriller",
@@ -157,7 +159,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 546,
+    "vote_count": 560,
     "genres": [
       "Animation",
       "Fantastique",
@@ -201,15 +203,16 @@
     "lead_studio": null
   },
   {
-    "title": "Chicas tristes",
+    "title": "Un grand raccourci",
     "plex_release": "10 décembre 2026",
-    "tmdb_id": 1536433,
-    "poster_path": "/tBmuURPrzxck9wAe6sRbuGe7kPn.jpg",
-    "original_title": "Chicas tristes",
+    "tmdb_id": 1683079,
+    "poster_path": "/xh0ahWLy5tEUdrI4sdI4FCJ8sKH.jpg",
+    "original_title": "Un grand raccourci",
     "cinema_date": "12 août 2026",
-    "vote_average": 7,
-    "vote_count": 12,
+    "vote_average": 6.6,
+    "vote_count": 17,
     "genres": [
+      "Comédie",
       "Drame"
     ],
     "is_french": true,
@@ -225,16 +228,15 @@
     "lead_studio": null
   },
   {
-    "title": "Un grand raccourci",
+    "title": "Chicas tristes",
     "plex_release": "10 décembre 2026",
-    "tmdb_id": 1683079,
-    "poster_path": "/xh0ahWLy5tEUdrI4sdI4FCJ8sKH.jpg",
-    "original_title": "Un grand raccourci",
+    "tmdb_id": 1536433,
+    "poster_path": "/tBmuURPrzxck9wAe6sRbuGe7kPn.jpg",
+    "original_title": "Chicas tristes",
     "cinema_date": "12 août 2026",
-    "vote_average": 6.6,
-    "vote_count": 17,
+    "vote_average": 7,
+    "vote_count": 12,
     "genres": [
-      "Comédie",
       "Drame"
     ],
     "is_french": true,
@@ -282,8 +284,8 @@
     "poster_path": "/lBmbAFiK0xOL6lUZLUCs0KQDBm1.jpg",
     "original_title": "La Nirvana",
     "cinema_date": "19 août 2026",
-    "vote_average": 5.5,
-    "vote_count": 7,
+    "vote_average": 5.1,
+    "vote_count": 8,
     "genres": [
       "Comédie"
     ],
@@ -307,7 +309,7 @@
     "original_title": "Wild Horse Nine",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.9,
-    "vote_count": 439,
+    "vote_count": 441,
     "genres": [
       "Comédie",
       "Crime",
@@ -332,8 +334,8 @@
     "poster_path": "/kTy1Asauh2q11X3WlZUY46UHAfg.jpg",
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
-    "vote_average": 7.1,
-    "vote_count": 66,
+    "vote_average": 6.9,
+    "vote_count": 75,
     "genres": [
       "Animation",
       "Fantastique",
@@ -361,7 +363,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1483,
+    "vote_count": 1488,
     "genres": [
       "Aventure",
       "Animation",
@@ -415,7 +417,7 @@
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.5,
-    "vote_count": 578,
+    "vote_count": 582,
     "genres": [
       "Comédie",
       "Drame",
@@ -437,11 +439,11 @@
     "title": "Hunger Games : Lever de soleil sur la moisson",
     "plex_release": "29 décembre 2026",
     "tmdb_id": 1300968,
-    "poster_path": "/lDzaqRQC9IlglkygLxZaJFBm6vB.jpg",
+    "poster_path": "/3jDPLGpt7rHqiObTWCejedi9bgw.jpg",
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 786,
+    "vote_count": 795,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -467,7 +469,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 367,
+    "vote_count": 376,
     "genres": [
       "Fantastique",
       "Comédie"
