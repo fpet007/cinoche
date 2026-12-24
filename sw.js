@@ -1,115 +1,76 @@
 /**
- * sw.js — Service Worker Cinoche FR v3
- * =====================================
- * Trois caches distincts avec stratégies différentes :
- *  • app-shell  : cache-first  → HTML/CSS/JS de la coquille de l'app (revalidation manuelle au déploiement)
- *  • images     : cache-first  → posters et backdrops TMDB (long-terme, peuvent grossir)
- *  • api-data   : network-first → fiches TMDB, JSON Plex (toujours préférer le frais, fallback cache offline)
+ * sw.js — Cinoche FR v4
+ * =====================
+ * Rôle : garder une copie de la page pour qu'elle s'ouvre même sans connexion.
  *
- * Tactique : on n'intercepte JAMAIS YouTube, Discord, Google Fonts (CDN gèrent leurs propres caches).
+ *  • la page       : toujours la dernière version en ligne ; la copie ne sert que sans réseau
+ *  • prédictions   : pareil (data/plex-upcoming.json)
+ *  • affiches TMDB : gardées en mémoire, 300 au maximum
+ *  • tout le reste : on n'y touche pas
+ *
+ * Avant (v3) : la copie s'affichait en premier, donc on voyait l'ancienne page
+ * après chaque mise à jour, et une nouvelle copie des prédictions s'ajoutait à
+ * chaque visite sans jamais être effacée.
  */
 
-const VERSION   = 'v3.0.0';
-const APP_CACHE = `cinoche-app-${VERSION}`;
-const IMG_CACHE = `cinoche-img-${VERSION}`;
-const API_CACHE = `cinoche-api-${VERSION}`;
+const VERSION     = 'v4.0.0';
+const PAGES       = `cinoche-pages-${VERSION}`;
+const IMAGES      = `cinoche-images-${VERSION}`;
+const MAX_IMAGES  = 300;
+const ATTENTE_MS  = 5000;   // réseau trop lent : on montre la copie
 
-// Coquille de l'app à pré-cacher au moment de l'install
-const APP_SHELL = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-];
+self.addEventListener('install', () => self.skipWaiting());
 
-// ---- Install : pré-cache la coquille ----
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(APP_CACHE).then(cache => cache.addAll(APP_SHELL).catch(() => {
-      // Si une URL de l'app shell est inaccessible (ex: 404 manifest), on ne bloque pas l'install
-      return Promise.resolve();
-    }))
-  );
-  self.skipWaiting();
-});
-
-// ---- Activate : purge des anciennes versions ----
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys
-      .filter(k => k.startsWith('cinoche-') && !k.endsWith(VERSION))
-      .map(k => caches.delete(k))
-    );
+    const vieux = (await caches.keys()).filter((k) => k.startsWith('cinoche-') && !k.endsWith(VERSION));
+    await Promise.all(vieux.map((k) => caches.delete(k)));
     await self.clients.claim();
+    // On arrive d'une ancienne version : l'onglet ouvert montre encore l'ancienne page, on le recharge une fois
+    if (vieux.length) {
+      const onglets = await self.clients.matchAll({ type: 'window' });
+      onglets.forEach((o) => o.navigate(o.url).catch(() => {}));
+    }
   })());
 });
 
-// ---- Fetch : routage selon type de requête ----
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
 
-  // 1. Images TMDB → cache-first (long-terme)
   if (url.hostname === 'image.tmdb.org') {
-    event.respondWith(cacheFirst(req, IMG_CACHE));
-    return;
+    event.respondWith(affiche(req));
+  } else if (url.origin === self.location.origin) {
+    event.respondWith(reseauDAbord(req, url));
   }
-
-  // 2. API TMDB ou JSON Plex → network-first (toujours frais, fallback cache)
-  if (url.hostname === 'api.themoviedb.org' || url.pathname.endsWith('plex-upcoming.json')) {
-    event.respondWith(networkFirst(req, API_CACHE));
-    return;
-  }
-
-  // 3. Coquille de l'app (HTML/JS/CSS du même origin) → stale-while-revalidate
-  if (url.origin === self.location.origin) {
-    event.respondWith(staleWhileRevalidate(req, APP_CACHE));
-    return;
-  }
-
-  // 4. Le reste (YouTube facade thumbs, fonts Google, Discord, etc.) → laisse passer
 });
 
-// ============ STRATÉGIES ============
-
-async function cacheFirst(req, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(req);
-  if (cached) return cached;
-  try {
-    const res = await fetch(req);
-    if (res.ok) cache.put(req, res.clone());
+async function reseauDAbord(req, url) {
+  const cache = await caches.open(PAGES);
+  // Une seule copie par fichier : on ignore ce qui suit le « ? » ; « / » et « /index.html » sont la même page
+  const cle = url.origin + url.pathname.replace(/\/index\.html$/, '/');
+  const reseau = fetch(req).then((res) => {
+    if (res.ok && !res.redirected) cache.put(cle, res.clone());
     return res;
-  } catch(e) {
-    // Pas de connexion + pas en cache : retourne une réponse vide gracieuse
-    return new Response('', { status: 504, statusText: 'Offline' });
-  }
+  });
+  reseau.catch(() => {});
+
+  const copie = await cache.match(cle);
+  if (!copie) return reseau;
+  const tropLong = new Promise((ok) => setTimeout(() => ok(copie), ATTENTE_MS));
+  return Promise.race([reseau.catch(() => copie), tropLong]);
 }
 
-async function networkFirst(req, cacheName) {
-  const cache = await caches.open(cacheName);
-  try {
-    const res = await fetch(req);
-    if (res.ok) cache.put(req, res.clone());
-    return res;
-  } catch(e) {
-    const cached = await cache.match(req);
-    if (cached) return cached;
-    return new Response(JSON.stringify({ error: 'offline' }), {
-      status: 504,
-      headers: { 'Content-Type': 'application/json' }
-    });
+async function affiche(req) {
+  const cache = await caches.open(IMAGES);
+  const copie = await cache.match(req);
+  if (copie) return copie;
+  const res = await fetch(req);
+  if (res.ok || res.type === 'opaque') {
+    await cache.put(req, res.clone()).catch(() => {});
+    const cles = await cache.keys();
+    await Promise.all(cles.slice(0, Math.max(0, cles.length - MAX_IMAGES)).map((k) => cache.delete(k)));
   }
-}
-
-async function staleWhileRevalidate(req, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(req);
-  const networkPromise = fetch(req).then(res => {
-    if (res.ok) cache.put(req, res.clone());
-    return res;
-  }).catch(() => null);
-  return cached || networkPromise || new Response('', { status: 504 });
+  return res;
 }
