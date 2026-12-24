@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.5,
-    "vote_count": 740,
+    "vote_count": 741,
     "genres": [
       "Action",
       "Fantastique"
@@ -15,11 +15,12 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.88,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
         "officielle-us",
-        "maxblizz"
+        "maxblizz",
+        "bingebase"
       ]
     },
     "tier": "blockbuster",
@@ -33,7 +34,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 554,
+    "vote_count": 555,
     "genres": [
       "Thriller",
       "Drame",
@@ -42,10 +43,11 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.82,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "bingebase"
       ]
     },
     "tier": "mid",
@@ -59,7 +61,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 418,
+    "vote_count": 422,
     "genres": [
       "Drame",
       "Guerre"
@@ -67,10 +69,11 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.82,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "bingebase"
       ]
     },
     "tier": "mid",
@@ -133,7 +136,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1266,
+    "vote_count": 1268,
     "genres": [
       "Horreur",
       "Thriller",
@@ -142,10 +145,11 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.82,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "bingebase"
       ]
     },
     "tier": "blockbuster",
@@ -159,7 +163,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 573,
+    "vote_count": 576,
     "genres": [
       "Animation",
       "Fantastique",
@@ -168,13 +172,41 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.82,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "bingebase"
       ]
     },
     "tier": "blockbuster",
+    "lead_studio": null
+  },
+  {
+    "title": "Comment braquer une banque",
+    "plex_release": "8 décembre 2026",
+    "tmdb_id": 1437511,
+    "poster_path": "/9yjQAChzKS2kvPK8Ci7zoXbuIoq.jpg",
+    "original_title": "How to Rob a Bank",
+    "cinema_date": "10 novembre 2026",
+    "vote_average": 6.7,
+    "vote_count": 293,
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "is_french": false,
+    "source": "officielle-us",
+    "confidence": {
+      "level": "very-high",
+      "score": 0.91,
+      "sources": [
+        "officielle-us",
+        "bingebase"
+      ]
+    },
+    "tier": "mid",
     "lead_studio": null
   },
   {
@@ -252,56 +284,57 @@
     "lead_studio": null
   },
   {
-    "title": "In Waves",
-    "plex_release": "11 décembre 2026",
-    "tmdb_id": 947502,
-    "poster_path": "/3Tv7InnAULXTS76B7apoZ5oYJXD.jpg",
-    "original_title": "In Waves",
-    "cinema_date": "1 juillet 2026",
-    "vote_average": 7.3,
-    "vote_count": 52,
+    "title": "I Play Rocky",
+    "plex_release": "15 décembre 2026",
+    "tmdb_id": 1286656,
+    "poster_path": "/qY5KwIwC3MsfFXLEVVnR8GJFMro.jpg",
+    "original_title": "I Play Rocky",
+    "cinema_date": "23 décembre 2026",
+    "vote_average": 8.1,
+    "vote_count": 288,
     "genres": [
-      "Animation",
       "Drame",
-      "Romance"
+      "Histoire"
     ],
-    "is_french": true,
+    "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.82,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "bingebase"
       ]
     },
-    "tier": "niche",
+    "tier": "mid",
     "lead_studio": null
   },
   {
-    "title": "Spider-Man : Brand New Day",
+    "title": "Paper Tiger",
     "plex_release": "15 décembre 2026",
-    "tmdb_id": 969681,
-    "poster_path": "/6OEtkkzoyusZDm2uMJojlWZSLR9.jpg",
-    "original_title": "Spider-Man: Brand New Day",
-    "cinema_date": "29 juillet 2026",
-    "vote_average": 8.4,
-    "vote_count": 7843,
+    "tmdb_id": 1381273,
+    "poster_path": "/iceyq180BysRLlB8s1rf8r5wqin.jpg",
+    "original_title": "Paper Tiger",
+    "cinema_date": "25 novembre 2026",
+    "vote_average": 7.1,
+    "vote_count": 193,
     "genres": [
-      "Science-Fiction",
-      "Action",
-      "Aventure"
+      "Crime",
+      "Drame",
+      "Thriller"
     ],
     "is_french": false,
-    "source": "maxblizz",
+    "source": "officielle-us",
     "confidence": {
-      "level": "medium",
-      "score": 0.7,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "maxblizz"
+        "officielle-us",
+        "bingebase"
       ]
     },
-    "tier": "blockbuster",
-    "lead_studio": "Marvel Studios"
+    "tier": "mid",
+    "lead_studio": null
   },
   {
     "title": "La Nirvana",
@@ -310,8 +343,8 @@
     "poster_path": "/lBmbAFiK0xOL6lUZLUCs0KQDBm1.jpg",
     "original_title": "La Nirvana",
     "cinema_date": "19 août 2026",
-    "vote_average": 5.1,
-    "vote_count": 8,
+    "vote_average": 5.4,
+    "vote_count": 9,
     "genres": [
       "Comédie"
     ],
@@ -328,6 +361,32 @@
     "lead_studio": null
   },
   {
+    "title": "Godzilla Minus Zero",
+    "plex_release": "19 décembre 2026",
+    "tmdb_id": 1381071,
+    "poster_path": "/cZrs6whBv4JpPxsNJ2ZefhgUUEF.jpg",
+    "original_title": "ゴジラ-0.0",
+    "cinema_date": "4 novembre 2026",
+    "vote_average": 7.7,
+    "vote_count": 380,
+    "genres": [
+      "Science-Fiction",
+      "Horreur",
+      "Action"
+    ],
+    "is_french": false,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "mid",
+    "lead_studio": null
+  },
+  {
     "title": "Wild Horse Nine",
     "plex_release": "19 décembre 2026",
     "tmdb_id": 891621,
@@ -335,7 +394,7 @@
     "original_title": "Wild Horse Nine",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.9,
-    "vote_count": 441,
+    "vote_count": 443,
     "genres": [
       "Comédie",
       "Crime",
@@ -354,14 +413,40 @@
     "lead_studio": null
   },
   {
+    "title": "Ramayana : L'avènement d'une légende",
+    "plex_release": "21 décembre 2026",
+    "tmdb_id": 656908,
+    "poster_path": "/sCqbbDIfLfO52FWjmuVOVZKkVyV.jpg",
+    "original_title": "रामायणम्",
+    "cinema_date": "6 novembre 2026",
+    "vote_average": 7.4,
+    "vote_count": 116,
+    "genres": [
+      "Action",
+      "Aventure",
+      "Fantastique"
+    ],
+    "is_french": false,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "blockbuster",
+    "lead_studio": null
+  },
+  {
     "title": "Le Chat Chapeauté",
     "plex_release": "22 décembre 2026",
     "tmdb_id": 1117898,
     "poster_path": "/kTy1Asauh2q11X3WlZUY46UHAfg.jpg",
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
-    "vote_average": 6.9,
-    "vote_count": 79,
+    "vote_average": 7,
+    "vote_count": 78,
     "genres": [
       "Animation",
       "Fantastique",
@@ -372,10 +457,11 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.82,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "bingebase"
       ]
     },
     "tier": "mid",
@@ -460,6 +546,33 @@
     "lead_studio": null
   },
   {
+    "title": "Scrooge",
+    "plex_release": "29 décembre 2026",
+    "tmdb_id": 1567605,
+    "poster_path": "/nc4imzy22Le6FG2zF4frq4xsHan.jpg",
+    "original_title": "Ebenezer",
+    "cinema_date": "11 novembre 2026",
+    "vote_average": 7.5,
+    "vote_count": 392,
+    "genres": [
+      "Fantastique",
+      "Comédie"
+    ],
+    "is_french": false,
+    "source": "officielle-us",
+    "confidence": {
+      "level": "very-high",
+      "score": 0.91,
+      "sources": [
+        "officielle-us",
+        "maxblizz",
+        "bingebase"
+      ]
+    },
+    "tier": "mid",
+    "lead_studio": "Paramount Pictures"
+  },
+  {
     "title": "Digger",
     "plex_release": "29 décembre 2026",
     "tmdb_id": 1248832,
@@ -467,7 +580,7 @@
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.5,
-    "vote_count": 587,
+    "vote_count": 588,
     "genres": [
       "Comédie",
       "Drame",
@@ -476,14 +589,41 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.82,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
-        "officielle-us"
+        "officielle-us",
+        "bingebase"
       ]
     },
     "tier": "blockbuster",
     "lead_studio": "Warner Bros. Pictures"
+  },
+  {
+    "title": "Mon beau-père, ma belle-fille et moi",
+    "plex_release": "29 décembre 2026",
+    "tmdb_id": 1400336,
+    "poster_path": "/tAJeM7WTjgkvGeCH8zjIA7kFlHW.jpg",
+    "original_title": "Focker In-Law",
+    "cinema_date": "26 novembre 2026",
+    "vote_average": 7,
+    "vote_count": 179,
+    "genres": [
+      "Comédie",
+      "Romance"
+    ],
+    "is_french": false,
+    "source": "officielle-us",
+    "confidence": {
+      "level": "very-high",
+      "score": 0.91,
+      "sources": [
+        "officielle-us",
+        "bingebase"
+      ]
+    },
+    "tier": "blockbuster",
+    "lead_studio": "Paramount Pictures"
   },
   {
     "title": "Hunger Games : Lever de soleil sur la moisson",
@@ -493,48 +633,24 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 801,
+    "vote_count": 803,
     "genres": [
       "Science-Fiction",
       "Action",
       "Aventure"
     ],
     "is_french": false,
-    "source": "maxblizz",
+    "source": "officielle-us",
     "confidence": {
-      "level": "medium",
-      "score": 0.7,
+      "level": "high",
+      "score": 0.88,
       "sources": [
+        "officielle-us",
         "maxblizz"
       ]
     },
     "tier": "blockbuster",
     "lead_studio": "Lionsgate"
-  },
-  {
-    "title": "Scrooge",
-    "plex_release": "29 décembre 2026",
-    "tmdb_id": 1567605,
-    "poster_path": "/nc4imzy22Le6FG2zF4frq4xsHan.jpg",
-    "original_title": "Ebenezer",
-    "cinema_date": "11 novembre 2026",
-    "vote_average": 7.5,
-    "vote_count": 390,
-    "genres": [
-      "Fantastique",
-      "Comédie"
-    ],
-    "is_french": false,
-    "source": "maxblizz",
-    "confidence": {
-      "level": "medium",
-      "score": 0.7,
-      "sources": [
-        "maxblizz"
-      ]
-    },
-    "tier": "mid",
-    "lead_studio": "Paramount Pictures"
   },
   {
     "title": "La Dernière Patiente",
