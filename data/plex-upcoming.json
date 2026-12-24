@@ -6,8 +6,8 @@
     "poster_path": "/k53HHxQ4rQG0dME6nsofii3QNS7.jpg",
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
-    "vote_average": 6.6,
-    "vote_count": 736,
+    "vote_average": 6.5,
+    "vote_count": 740,
     "genres": [
       "Action",
       "Fantastique"
@@ -33,7 +33,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 549,
+    "vote_count": 554,
     "genres": [
       "Thriller",
       "Drame",
@@ -59,7 +59,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 408,
+    "vote_count": 418,
     "genres": [
       "Drame",
       "Guerre"
@@ -74,6 +74,30 @@
       ]
     },
     "tier": "mid",
+    "lead_studio": null
+  },
+  {
+    "title": "Les Gendarmes",
+    "plex_release": "3 décembre 2026",
+    "tmdb_id": 1472287,
+    "poster_path": "/uKT4GBfWmEm1SQYHA68j1M8ZDJj.jpg",
+    "original_title": "Les Gendarmes",
+    "cinema_date": "5 août 2026",
+    "vote_average": 5,
+    "vote_count": 15,
+    "genres": [
+      "Comédie"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
     "lead_studio": null
   },
   {
@@ -102,30 +126,6 @@
     "lead_studio": null
   },
   {
-    "title": "Les Gendarmes",
-    "plex_release": "3 décembre 2026",
-    "tmdb_id": 1472287,
-    "poster_path": "/uKT4GBfWmEm1SQYHA68j1M8ZDJj.jpg",
-    "original_title": "Les Gendarmes",
-    "cinema_date": "5 août 2026",
-    "vote_average": 5,
-    "vote_count": 15,
-    "genres": [
-      "Comédie"
-    ],
-    "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
     "title": "Clayface",
     "plex_release": "8 décembre 2026",
     "tmdb_id": 1400940,
@@ -133,7 +133,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1250,
+    "vote_count": 1266,
     "genres": [
       "Horreur",
       "Thriller",
@@ -159,7 +159,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 560,
+    "vote_count": 573,
     "genres": [
       "Animation",
       "Fantastique",
@@ -203,6 +203,30 @@
     "lead_studio": null
   },
   {
+    "title": "Chicas tristes",
+    "plex_release": "10 décembre 2026",
+    "tmdb_id": 1536433,
+    "poster_path": "/tBmuURPrzxck9wAe6sRbuGe7kPn.jpg",
+    "original_title": "Chicas tristes",
+    "cinema_date": "12 août 2026",
+    "vote_average": 7,
+    "vote_count": 13,
+    "genres": [
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
     "title": "Un grand raccourci",
     "plex_release": "10 décembre 2026",
     "tmdb_id": 1683079,
@@ -228,38 +252,14 @@
     "lead_studio": null
   },
   {
-    "title": "Chicas tristes",
-    "plex_release": "10 décembre 2026",
-    "tmdb_id": 1536433,
-    "poster_path": "/tBmuURPrzxck9wAe6sRbuGe7kPn.jpg",
-    "original_title": "Chicas tristes",
-    "cinema_date": "12 août 2026",
-    "vote_average": 7,
-    "vote_count": 12,
-    "genres": [
-      "Drame"
-    ],
-    "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
     "title": "In Waves",
     "plex_release": "11 décembre 2026",
     "tmdb_id": 947502,
     "poster_path": "/3Tv7InnAULXTS76B7apoZ5oYJXD.jpg",
     "original_title": "In Waves",
     "cinema_date": "1 juillet 2026",
-    "vote_average": 7.4,
-    "vote_count": 49,
+    "vote_average": 7.3,
+    "vote_count": 52,
     "genres": [
       "Animation",
       "Drame",
@@ -276,6 +276,32 @@
     },
     "tier": "niche",
     "lead_studio": null
+  },
+  {
+    "title": "Spider-Man : Brand New Day",
+    "plex_release": "15 décembre 2026",
+    "tmdb_id": 969681,
+    "poster_path": "/6OEtkkzoyusZDm2uMJojlWZSLR9.jpg",
+    "original_title": "Spider-Man: Brand New Day",
+    "cinema_date": "29 juillet 2026",
+    "vote_average": 8.4,
+    "vote_count": 7843,
+    "genres": [
+      "Science-Fiction",
+      "Action",
+      "Aventure"
+    ],
+    "is_french": false,
+    "source": "maxblizz",
+    "confidence": {
+      "level": "medium",
+      "score": 0.7,
+      "sources": [
+        "maxblizz"
+      ]
+    },
+    "tier": "blockbuster",
+    "lead_studio": "Marvel Studios"
   },
   {
     "title": "La Nirvana",
@@ -335,7 +361,7 @@
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
     "vote_average": 6.9,
-    "vote_count": 75,
+    "vote_count": 79,
     "genres": [
       "Animation",
       "Fantastique",
@@ -363,7 +389,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1488,
+    "vote_count": 1491,
     "genres": [
       "Aventure",
       "Animation",
@@ -384,6 +410,30 @@
     "lead_studio": "Universal Pictures"
   },
   {
+    "title": "Bombonera",
+    "plex_release": "24 décembre 2026",
+    "tmdb_id": 1331345,
+    "poster_path": "/vQHm2jaE7EzunJdSAw23fgUW9Wh.jpg",
+    "original_title": "Bombonera",
+    "cinema_date": "26 août 2026",
+    "vote_average": 7,
+    "vote_count": 4,
+    "genres": [
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "prédite",
+    "confidence": {
+      "level": "low",
+      "score": 0.45,
+      "sources": [
+        "prédite"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
     "title": "L'Inconnue",
     "plex_release": "24 décembre 2026",
     "tmdb_id": 1182935,
@@ -394,8 +444,8 @@
     "vote_count": 20,
     "genres": [
       "Drame",
-      "Mystère",
-      "Horreur"
+      "Thriller",
+      "Fantastique"
     ],
     "is_french": true,
     "source": "officielle-fr",
@@ -417,7 +467,7 @@
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.5,
-    "vote_count": 582,
+    "vote_count": 587,
     "genres": [
       "Comédie",
       "Drame",
@@ -443,7 +493,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 795,
+    "vote_count": 801,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -469,7 +519,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 376,
+    "vote_count": 390,
     "genres": [
       "Fantastique",
       "Comédie"
