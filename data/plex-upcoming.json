@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.5,
-    "vote_count": 741,
+    "vote_count": 746,
     "genres": [
       "Action",
       "Fantastique"
@@ -34,7 +34,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 555,
+    "vote_count": 559,
     "genres": [
       "Thriller",
       "Drame",
@@ -57,11 +57,11 @@
     "title": "La bola negra",
     "plex_release": "2 décembre 2026",
     "tmdb_id": 1422041,
-    "poster_path": "/ttsFxxHKwCHrtAGJt58rpNqHdFw.jpg",
+    "poster_path": "/qPRSua5y2CvqBgi2w1UhzQWOegw.jpg",
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 422,
+    "vote_count": 427,
     "genres": [
       "Drame",
       "Guerre"
@@ -87,7 +87,7 @@
     "original_title": "Les Gendarmes",
     "cinema_date": "5 août 2026",
     "vote_average": 5,
-    "vote_count": 15,
+    "vote_count": 16,
     "genres": [
       "Comédie"
     ],
@@ -136,7 +136,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1268,
+    "vote_count": 1276,
     "genres": [
       "Horreur",
       "Thriller",
@@ -163,7 +163,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 576,
+    "vote_count": 581,
     "genres": [
       "Animation",
       "Fantastique",
@@ -190,7 +190,7 @@
     "original_title": "How to Rob a Bank",
     "cinema_date": "10 novembre 2026",
     "vote_average": 6.7,
-    "vote_count": 295,
+    "vote_count": 298,
     "genres": [
       "Action",
       "Crime",
@@ -291,7 +291,7 @@
     "original_title": "I Play Rocky",
     "cinema_date": "23 décembre 2026",
     "vote_average": 8.1,
-    "vote_count": 288,
+    "vote_count": 295,
     "genres": [
       "Drame",
       "Histoire"
@@ -317,7 +317,7 @@
     "original_title": "Paper Tiger",
     "cinema_date": "25 novembre 2026",
     "vote_average": 7.1,
-    "vote_count": 193,
+    "vote_count": 194,
     "genres": [
       "Crime",
       "Drame",
@@ -368,7 +368,7 @@
     "original_title": "ゴジラ-0.0",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.7,
-    "vote_count": 380,
+    "vote_count": 381,
     "genres": [
       "Science-Fiction",
       "Horreur",
@@ -420,7 +420,7 @@
     "original_title": "रामायणम्",
     "cinema_date": "6 novembre 2026",
     "vote_average": 7.4,
-    "vote_count": 116,
+    "vote_count": 120,
     "genres": [
       "Action",
       "Aventure",
@@ -445,8 +445,8 @@
     "poster_path": "/kTy1Asauh2q11X3WlZUY46UHAfg.jpg",
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
-    "vote_average": 7,
-    "vote_count": 78,
+    "vote_average": 7.1,
+    "vote_count": 81,
     "genres": [
       "Animation",
       "Fantastique",
@@ -461,6 +461,32 @@
       "score": 0.91,
       "sources": [
         "officielle-us",
+        "bingebase"
+      ]
+    },
+    "tier": "mid",
+    "lead_studio": null
+  },
+  {
+    "title": "Dhurandhar : The Revenge",
+    "plex_release": "23 décembre 2026",
+    "tmdb_id": 1582770,
+    "poster_path": "/ov8vrRLZGoXHpYjSY9Vpv1tHJX7.jpg",
+    "original_title": "धुरंधर: द रिवेंज",
+    "cinema_date": "18 mars 2026",
+    "vote_average": 7.3,
+    "vote_count": 193,
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "is_french": false,
+    "source": "bingebase",
+    "confidence": {
+      "level": "medium",
+      "score": 0.72,
+      "sources": [
         "bingebase"
       ]
     },
@@ -496,6 +522,32 @@
     "lead_studio": "Universal Pictures"
   },
   {
+    "title": "L'Inconnue",
+    "plex_release": "24 décembre 2026",
+    "tmdb_id": 1182935,
+    "poster_path": "/y2T0tVfF0AHGYo2Bw3C5CkhlS5Y.jpg",
+    "original_title": "L'Inconnue",
+    "cinema_date": "26 août 2026",
+    "vote_average": 5.8,
+    "vote_count": 21,
+    "genres": [
+      "Drame",
+      "Thriller",
+      "Fantastique"
+    ],
+    "is_french": true,
+    "source": "officielle-fr",
+    "confidence": {
+      "level": "high",
+      "score": 0.95,
+      "sources": [
+        "officielle-fr"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
     "title": "Bombonera",
     "plex_release": "24 décembre 2026",
     "tmdb_id": 1331345,
@@ -520,32 +572,6 @@
     "lead_studio": null
   },
   {
-    "title": "L'Inconnue",
-    "plex_release": "24 décembre 2026",
-    "tmdb_id": 1182935,
-    "poster_path": "/ctlJ5wXjYiapPEPRVOVXM6cg6l9.jpg",
-    "original_title": "L'Inconnue",
-    "cinema_date": "26 août 2026",
-    "vote_average": 6.1,
-    "vote_count": 20,
-    "genres": [
-      "Drame",
-      "Thriller",
-      "Fantastique"
-    ],
-    "is_french": true,
-    "source": "officielle-fr",
-    "confidence": {
-      "level": "high",
-      "score": 0.95,
-      "sources": [
-        "officielle-fr"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
     "title": "Scrooge",
     "plex_release": "29 décembre 2026",
     "tmdb_id": 1567605,
@@ -553,7 +579,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 392,
+    "vote_count": 399,
     "genres": [
       "Fantastique",
       "Comédie"
@@ -580,7 +606,7 @@
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.5,
-    "vote_count": 588,
+    "vote_count": 590,
     "genres": [
       "Comédie",
       "Drame",
@@ -607,7 +633,7 @@
     "original_title": "Focker In-Law",
     "cinema_date": "26 novembre 2026",
     "vote_average": 7,
-    "vote_count": 179,
+    "vote_count": 181,
     "genres": [
       "Comédie",
       "Romance"
@@ -633,7 +659,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 805,
+    "vote_count": 809,
     "genres": [
       "Science-Fiction",
       "Action",
