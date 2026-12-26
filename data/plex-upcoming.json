@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.5,
-    "vote_count": 746,
+    "vote_count": 756,
     "genres": [
       "Action",
       "Fantastique"
@@ -34,7 +34,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 559,
+    "vote_count": 563,
     "genres": [
       "Thriller",
       "Drame",
@@ -61,7 +61,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 427,
+    "vote_count": 430,
     "genres": [
       "Drame",
       "Guerre"
@@ -136,7 +136,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1276,
+    "vote_count": 1306,
     "genres": [
       "Horreur",
       "Thriller",
@@ -163,7 +163,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.3,
-    "vote_count": 581,
+    "vote_count": 591,
     "genres": [
       "Animation",
       "Fantastique",
@@ -190,7 +190,7 @@
     "original_title": "How to Rob a Bank",
     "cinema_date": "10 novembre 2026",
     "vote_average": 6.7,
-    "vote_count": 298,
+    "vote_count": 302,
     "genres": [
       "Action",
       "Crime",
@@ -291,7 +291,7 @@
     "original_title": "I Play Rocky",
     "cinema_date": "23 décembre 2026",
     "vote_average": 8.1,
-    "vote_count": 295,
+    "vote_count": 304,
     "genres": [
       "Drame",
       "Histoire"
@@ -317,7 +317,7 @@
     "original_title": "Paper Tiger",
     "cinema_date": "25 novembre 2026",
     "vote_average": 7.1,
-    "vote_count": 194,
+    "vote_count": 202,
     "genres": [
       "Crime",
       "Drame",
@@ -394,7 +394,7 @@
     "original_title": "Wild Horse Nine",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.9,
-    "vote_count": 443,
+    "vote_count": 444,
     "genres": [
       "Comédie",
       "Crime",
@@ -420,7 +420,7 @@
     "original_title": "रामायणम्",
     "cinema_date": "6 novembre 2026",
     "vote_average": 7.4,
-    "vote_count": 120,
+    "vote_count": 123,
     "genres": [
       "Action",
       "Aventure",
@@ -445,8 +445,8 @@
     "poster_path": "/kTy1Asauh2q11X3WlZUY46UHAfg.jpg",
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
-    "vote_average": 7.1,
-    "vote_count": 81,
+    "vote_average": 7,
+    "vote_count": 86,
     "genres": [
       "Animation",
       "Fantastique",
@@ -475,7 +475,7 @@
     "original_title": "धुरंधर: द रिवेंज",
     "cinema_date": "18 mars 2026",
     "vote_average": 7.3,
-    "vote_count": 193,
+    "vote_count": 194,
     "genres": [
       "Action",
       "Crime",
@@ -501,7 +501,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1491,
+    "vote_count": 1496,
     "genres": [
       "Aventure",
       "Animation",
@@ -579,7 +579,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 399,
+    "vote_count": 404,
     "genres": [
       "Fantastique",
       "Comédie"
@@ -605,8 +605,8 @@
     "poster_path": "/gPCCGMQCrrMNM3mR3vqIdbdJxJ5.jpg",
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
-    "vote_average": 7.5,
-    "vote_count": 590,
+    "vote_average": 7.4,
+    "vote_count": 596,
     "genres": [
       "Comédie",
       "Drame",
@@ -659,7 +659,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 809,
+    "vote_count": 813,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -668,11 +668,12 @@
     "is_french": false,
     "source": "officielle-us",
     "confidence": {
-      "level": "high",
-      "score": 0.88,
+      "level": "very-high",
+      "score": 0.91,
       "sources": [
         "officielle-us",
-        "maxblizz"
+        "maxblizz",
+        "bingebase"
       ]
     },
     "tier": "blockbuster",
