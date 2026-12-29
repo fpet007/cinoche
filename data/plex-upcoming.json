@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.5,
-    "vote_count": 773,
+    "vote_count": 779,
     "genres": [
       "Action",
       "Fantastique"
@@ -34,7 +34,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 575,
+    "vote_count": 581,
     "genres": [
       "Thriller",
       "Drame",
@@ -61,7 +61,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 444,
+    "vote_count": 449,
     "genres": [
       "Drame",
       "Guerre"
@@ -136,7 +136,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1349,
+    "vote_count": 1365,
     "genres": [
       "Horreur",
       "Thriller",
@@ -163,7 +163,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.2,
-    "vote_count": 608,
+    "vote_count": 621,
     "genres": [
       "Animation",
       "Fantastique",
@@ -190,8 +190,8 @@
     "poster_path": "/9yjQAChzKS2kvPK8Ci7zoXbuIoq.jpg",
     "original_title": "How to Rob a Bank",
     "cinema_date": "10 novembre 2026",
-    "vote_average": 6.8,
-    "vote_count": 310,
+    "vote_average": 6.7,
+    "vote_count": 316,
     "genres": [
       "Action",
       "Crime",
@@ -218,7 +218,7 @@
     "original_title": "Tombé du ciel",
     "cinema_date": "12 août 2026",
     "vote_average": 6.2,
-    "vote_count": 53,
+    "vote_count": 54,
     "genres": [
       "Comédie",
       "Familial"
@@ -292,7 +292,7 @@
     "original_title": "I Play Rocky",
     "cinema_date": "23 décembre 2026",
     "vote_average": 8.1,
-    "vote_count": 335,
+    "vote_count": 348,
     "genres": [
       "Drame",
       "Histoire"
@@ -318,7 +318,7 @@
     "original_title": "Paper Tiger",
     "cinema_date": "25 novembre 2026",
     "vote_average": 7.1,
-    "vote_count": 216,
+    "vote_count": 221,
     "genres": [
       "Crime",
       "Drame",
@@ -421,7 +421,7 @@
     "original_title": "रामायणम्",
     "cinema_date": "6 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 131,
+    "vote_count": 133,
     "genres": [
       "Action",
       "Aventure",
@@ -446,8 +446,8 @@
     "poster_path": "/kTy1Asauh2q11X3WlZUY46UHAfg.jpg",
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
-    "vote_average": 7.1,
-    "vote_count": 89,
+    "vote_average": 7,
+    "vote_count": 92,
     "genres": [
       "Animation",
       "Fantastique",
@@ -502,7 +502,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1504,
+    "vote_count": 1506,
     "genres": [
       "Aventure",
       "Animation",
@@ -529,8 +529,8 @@
     "poster_path": "/ctlJ5wXjYiapPEPRVOVXM6cg6l9.jpg",
     "original_title": "L'Inconnue",
     "cinema_date": "26 août 2026",
-    "vote_average": 5.8,
-    "vote_count": 21,
+    "vote_average": 5.9,
+    "vote_count": 23,
     "genres": [
       "Drame",
       "Thriller",
@@ -580,7 +580,7 @@
     "original_title": "Fatherland",
     "cinema_date": "2 décembre 2026",
     "vote_average": 7.1,
-    "vote_count": 150,
+    "vote_count": 152,
     "genres": [
       "Drame",
       "Histoire"
@@ -606,7 +606,7 @@
     "original_title": "Ghost Soldier",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.7,
-    "vote_count": 158,
+    "vote_count": 183,
     "genres": [
       "Action",
       "Thriller"
@@ -631,7 +631,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 431,
+    "vote_count": 442,
     "genres": [
       "Fantastique",
       "Comédie"
@@ -657,11 +657,11 @@
     "poster_path": "/gPCCGMQCrrMNM3mR3vqIdbdJxJ5.jpg",
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
-    "vote_average": 7.4,
-    "vote_count": 607,
+    "vote_average": 7.5,
+    "vote_count": 628,
     "genres": [
-      "Drame",
-      "Comédie"
+      "Comédie",
+      "Drame"
     ],
     "is_french": false,
     "source": "officielle-us",
@@ -684,7 +684,7 @@
     "original_title": "Focker In-Law",
     "cinema_date": "26 novembre 2026",
     "vote_average": 6.9,
-    "vote_count": 195,
+    "vote_count": 197,
     "genres": [
       "Comédie",
       "Romance"
@@ -710,7 +710,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 830,
+    "vote_count": 880,
     "genres": [
       "Science-Fiction",
       "Action",
@@ -731,14 +731,14 @@
     "lead_studio": "Lionsgate"
   },
   {
-    "title": "La Frappe",
+    "title": "La Dernière Patiente",
     "plex_release": "31 décembre 2026",
-    "tmdb_id": 1437948,
-    "poster_path": "/aAdoRQO0szrDQC6H3nL4nyJHZ7a.jpg",
-    "original_title": "La Frappe",
+    "tmdb_id": 1084815,
+    "poster_path": "/qnupAunP3yOuhLN6qPJ6uh5K3Zi.jpg",
+    "original_title": "La Dernière Patiente",
     "cinema_date": "2 septembre 2026",
-    "vote_average": 7.1,
-    "vote_count": 15,
+    "vote_average": 6.5,
+    "vote_count": 12,
     "genres": [
       "Drame"
     ],
@@ -755,14 +755,14 @@
     "lead_studio": null
   },
   {
-    "title": "La Dernière Patiente",
+    "title": "La Frappe",
     "plex_release": "31 décembre 2026",
-    "tmdb_id": 1084815,
-    "poster_path": "/qnupAunP3yOuhLN6qPJ6uh5K3Zi.jpg",
-    "original_title": "La Dernière Patiente",
+    "tmdb_id": 1437948,
+    "poster_path": "/aAdoRQO0szrDQC6H3nL4nyJHZ7a.jpg",
+    "original_title": "La Frappe",
     "cinema_date": "2 septembre 2026",
-    "vote_average": 6.5,
-    "vote_count": 12,
+    "vote_average": 7.1,
+    "vote_count": 15,
     "genres": [
       "Drame"
     ],
