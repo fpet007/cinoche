@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.5,
-    "vote_count": 786,
+    "vote_count": 787,
     "genres": [
       "Action",
       "Fantastique"
@@ -61,7 +61,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 459,
+    "vote_count": 461,
     "genres": [
       "Drame",
       "Guerre"
@@ -136,7 +136,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1385,
+    "vote_count": 1390,
     "genres": [
       "Horreur",
       "Thriller",
@@ -163,12 +163,11 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.2,
-    "vote_count": 631,
+    "vote_count": 633,
     "genres": [
       "Animation",
       "Fantastique",
-      "Aventure",
-      "Familial"
+      "Aventure"
     ],
     "is_french": false,
     "source": "officielle-us",
@@ -217,8 +216,8 @@
     "poster_path": "/bLBhICyMLetKIzLg6rKHiUp9kaL.jpg",
     "original_title": "Tombé du ciel",
     "cinema_date": "12 août 2026",
-    "vote_average": 6.2,
-    "vote_count": 55,
+    "vote_average": 6.1,
+    "vote_count": 57,
     "genres": [
       "Comédie",
       "Familial"
@@ -292,7 +291,7 @@
     "original_title": "I Play Rocky",
     "cinema_date": "23 décembre 2026",
     "vote_average": 8.2,
-    "vote_count": 399,
+    "vote_count": 410,
     "genres": [
       "Drame",
       "Histoire"
@@ -318,7 +317,7 @@
     "original_title": "Paper Tiger",
     "cinema_date": "25 novembre 2026",
     "vote_average": 7,
-    "vote_count": 229,
+    "vote_count": 232,
     "genres": [
       "Crime",
       "Drame",
@@ -369,7 +368,7 @@
     "original_title": "ゴジラ-0.0",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 393,
+    "vote_count": 395,
     "genres": [
       "Science-Fiction",
       "Horreur",
@@ -395,7 +394,7 @@
     "original_title": "रामायणम्",
     "cinema_date": "6 novembre 2026",
     "vote_average": 7.4,
-    "vote_count": 136,
+    "vote_count": 137,
     "genres": [
       "Action",
       "Aventure",
@@ -421,7 +420,7 @@
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
     "vote_average": 7.1,
-    "vote_count": 101,
+    "vote_count": 102,
     "genres": [
       "Animation",
       "Fantastique",
@@ -476,7 +475,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1511,
+    "vote_count": 1513,
     "genres": [
       "Aventure",
       "Animation",
@@ -504,7 +503,7 @@
     "original_title": "L'Inconnue",
     "cinema_date": "26 août 2026",
     "vote_average": 6,
-    "vote_count": 24,
+    "vote_count": 25,
     "genres": [
       "Drame",
       "Thriller",
@@ -554,7 +553,7 @@
     "original_title": "Fatherland",
     "cinema_date": "2 décembre 2026",
     "vote_average": 7.2,
-    "vote_count": 165,
+    "vote_count": 169,
     "genres": [
       "Drame",
       "Histoire"
@@ -580,7 +579,7 @@
     "original_title": "Ghost Soldier",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 210,
+    "vote_count": 211,
     "genres": [
       "Action",
       "Thriller",
@@ -606,7 +605,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 484,
+    "vote_count": 490,
     "genres": [
       "Fantastique",
       "Comédie"
@@ -633,7 +632,7 @@
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.4,
-    "vote_count": 695,
+    "vote_count": 708,
     "genres": [
       "Comédie",
       "Drame"
@@ -659,7 +658,7 @@
     "original_title": "Focker In-Law",
     "cinema_date": "26 novembre 2026",
     "vote_average": 6.8,
-    "vote_count": 236,
+    "vote_count": 241,
     "genres": [
       "Comédie",
       "Romance"
@@ -685,7 +684,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 988,
+    "vote_count": 998,
     "genres": [
       "Science-Fiction",
       "Action",
