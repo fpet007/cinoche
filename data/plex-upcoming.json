@@ -7,7 +7,7 @@
     "original_title": "Street Fighter",
     "cinema_date": "13 octobre 2026",
     "vote_average": 6.5,
-    "vote_count": 785,
+    "vote_count": 786,
     "genres": [
       "Action",
       "Fantastique"
@@ -34,7 +34,7 @@
     "original_title": "Whalefall",
     "cinema_date": "14 octobre 2026",
     "vote_average": 7.2,
-    "vote_count": 586,
+    "vote_count": 591,
     "genres": [
       "Thriller",
       "Drame",
@@ -61,7 +61,7 @@
     "original_title": "La bola negra",
     "cinema_date": "16 décembre 2026",
     "vote_average": 7.8,
-    "vote_count": 455,
+    "vote_count": 459,
     "genres": [
       "Drame",
       "Guerre"
@@ -136,7 +136,7 @@
     "original_title": "Clayface",
     "cinema_date": "21 octobre 2026",
     "vote_average": 7.7,
-    "vote_count": 1377,
+    "vote_count": 1385,
     "genres": [
       "Horreur",
       "Thriller",
@@ -163,7 +163,7 @@
     "original_title": "Wildwood",
     "cinema_date": "9 décembre 2026",
     "vote_average": 8.2,
-    "vote_count": 628,
+    "vote_count": 631,
     "genres": [
       "Animation",
       "Fantastique",
@@ -191,7 +191,7 @@
     "original_title": "How to Rob a Bank",
     "cinema_date": "10 novembre 2026",
     "vote_average": 6.7,
-    "vote_count": 323,
+    "vote_count": 329,
     "genres": [
       "Action",
       "Crime",
@@ -292,7 +292,7 @@
     "original_title": "I Play Rocky",
     "cinema_date": "23 décembre 2026",
     "vote_average": 8.2,
-    "vote_count": 383,
+    "vote_count": 399,
     "genres": [
       "Drame",
       "Histoire"
@@ -317,8 +317,8 @@
     "poster_path": "/iceyq180BysRLlB8s1rf8r5wqin.jpg",
     "original_title": "Paper Tiger",
     "cinema_date": "25 novembre 2026",
-    "vote_average": 7.1,
-    "vote_count": 224,
+    "vote_average": 7,
+    "vote_count": 229,
     "genres": [
       "Crime",
       "Drame",
@@ -369,37 +369,11 @@
     "original_title": "ゴジラ-0.0",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 391,
+    "vote_count": 393,
     "genres": [
       "Science-Fiction",
       "Horreur",
       "Action"
-    ],
-    "is_french": false,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "mid",
-    "lead_studio": null
-  },
-  {
-    "title": "Wild Horse Nine",
-    "plex_release": "19 décembre 2026",
-    "tmdb_id": 891621,
-    "poster_path": "/hnBtud9vLr9arsUW8nxrzIz2uA4.jpg",
-    "original_title": "Wild Horse Nine",
-    "cinema_date": "4 novembre 2026",
-    "vote_average": 7.9,
-    "vote_count": 458,
-    "genres": [
-      "Comédie",
-      "Crime",
-      "Thriller"
     ],
     "is_french": false,
     "source": "prédite",
@@ -420,8 +394,8 @@
     "poster_path": "/sCqbbDIfLfO52FWjmuVOVZKkVyV.jpg",
     "original_title": "रामायणम्",
     "cinema_date": "6 novembre 2026",
-    "vote_average": 7.5,
-    "vote_count": 134,
+    "vote_average": 7.4,
+    "vote_count": 136,
     "genres": [
       "Action",
       "Aventure",
@@ -446,8 +420,8 @@
     "poster_path": "/kTy1Asauh2q11X3WlZUY46UHAfg.jpg",
     "original_title": "The Cat in the Hat",
     "cinema_date": "9 décembre 2026",
-    "vote_average": 7,
-    "vote_count": 96,
+    "vote_average": 7.1,
+    "vote_count": 101,
     "genres": [
       "Animation",
       "Fantastique",
@@ -465,7 +439,7 @@
         "bingebase"
       ]
     },
-    "tier": "mid",
+    "tier": "blockbuster",
     "lead_studio": null
   },
   {
@@ -502,7 +476,7 @@
     "original_title": "Minions & Monsters",
     "cinema_date": "24 juin 2026",
     "vote_average": 7.5,
-    "vote_count": 1505,
+    "vote_count": 1511,
     "genres": [
       "Aventure",
       "Animation",
@@ -555,8 +529,8 @@
     "poster_path": "/vQHm2jaE7EzunJdSAw23fgUW9Wh.jpg",
     "original_title": "Bombonera",
     "cinema_date": "26 août 2026",
-    "vote_average": 6.6,
-    "vote_count": 5,
+    "vote_average": 5.8,
+    "vote_count": 6,
     "genres": [
       "Drame"
     ],
@@ -579,8 +553,8 @@
     "poster_path": "/z8qlHO94lYIsZ7EKS4FVe6TwsGo.jpg",
     "original_title": "Fatherland",
     "cinema_date": "2 décembre 2026",
-    "vote_average": 7.1,
-    "vote_count": 157,
+    "vote_average": 7.2,
+    "vote_count": 165,
     "genres": [
       "Drame",
       "Histoire"
@@ -606,10 +580,11 @@
     "original_title": "Ghost Soldier",
     "cinema_date": "4 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 196,
+    "vote_count": 210,
     "genres": [
       "Action",
-      "Thriller"
+      "Thriller",
+      "Guerre"
     ],
     "is_french": false,
     "source": "bingebase",
@@ -631,7 +606,7 @@
     "original_title": "Ebenezer",
     "cinema_date": "11 novembre 2026",
     "vote_average": 7.5,
-    "vote_count": 465,
+    "vote_count": 484,
     "genres": [
       "Fantastique",
       "Comédie"
@@ -658,7 +633,7 @@
     "original_title": "Digger",
     "cinema_date": "28 septembre 2026",
     "vote_average": 7.4,
-    "vote_count": 670,
+    "vote_count": 695,
     "genres": [
       "Comédie",
       "Drame"
@@ -683,8 +658,8 @@
     "poster_path": "/tAJeM7WTjgkvGeCH8zjIA7kFlHW.jpg",
     "original_title": "Focker In-Law",
     "cinema_date": "26 novembre 2026",
-    "vote_average": 6.9,
-    "vote_count": 213,
+    "vote_average": 6.8,
+    "vote_count": 236,
     "genres": [
       "Comédie",
       "Romance"
@@ -710,7 +685,7 @@
     "original_title": "The Hunger Games: Sunrise on the Reaping",
     "cinema_date": "18 novembre 2026",
     "vote_average": 7.6,
-    "vote_count": 934,
+    "vote_count": 988,
     "genres": [
       "Science-Fiction",
       "Action",
