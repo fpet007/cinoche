@@ -14,5 +14,10 @@
   "Tableaux d'une explosion": {
     "date": "2026-09-10",
     "reason": "date modifier au 10 Septembre 2026"
+  },
+  "Le Chant des oliviers": {
+    "date": "2027-01-05",
+    "tmdb_id": 1611903,
+    "reason": "date VOD AlloCiné, film maltais ajouté à la main"
   }
 }
