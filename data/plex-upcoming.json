@@ -1,5 +1,29 @@
 [
   {
+    "title": "La Dernière Patiente",
+    "plex_release": "1 janvier 2027",
+    "tmdb_id": 1084815,
+    "poster_path": "/qnupAunP3yOuhLN6qPJ6uh5K3Zi.jpg",
+    "original_title": "La Dernière Patiente",
+    "cinema_date": "2 septembre 2026",
+    "vote_average": 6.5,
+    "vote_count": 12,
+    "genres": [
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "allocine",
+    "confidence": {
+      "level": "high",
+      "score": 0.8,
+      "sources": [
+        "allocine"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
     "title": "Wild Horse Nine",
     "plex_release": "5 janvier 2027",
     "tmdb_id": 891621,
@@ -53,25 +77,72 @@
     "lead_studio": "Universal Pictures"
   },
   {
-    "title": "La vie d'une femme",
-    "plex_release": "7 janvier 2027",
-    "tmdb_id": 1258181,
-    "poster_path": "/9xAYLvWZGASDKJZjt5XgvD7ugsn.jpg",
-    "original_title": "La vie d'une femme",
-    "cinema_date": "9 septembre 2026",
-    "vote_average": 6.5,
-    "vote_count": 48,
+    "title": "Le Chant des Oliviers",
+    "plex_release": "5 janvier 2027",
+    "tmdb_id": 1611903,
+    "poster_path": "/msP2KaJIJTCnotlo4pf0WewXWE3.jpg",
+    "original_title": "Żejtune",
+    "cinema_date": "30 septembre 2026",
+    "vote_average": 9,
+    "vote_count": 3,
     "genres": [
-      "Drame",
-      "Comédie"
+      "Drame"
+    ],
+    "is_french": false,
+    "source": "override-manuel",
+    "confidence": {
+      "level": "override",
+      "score": 1,
+      "sources": [
+        "override-manuel"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "La Frappe",
+    "plex_release": "5 janvier 2027",
+    "tmdb_id": 1437948,
+    "poster_path": "/aAdoRQO0szrDQC6H3nL4nyJHZ7a.jpg",
+    "original_title": "La Frappe",
+    "cinema_date": "2 septembre 2026",
+    "vote_average": 7.1,
+    "vote_count": 15,
+    "genres": [
+      "Drame"
     ],
     "is_french": true,
-    "source": "prédite",
+    "source": "allocine",
     "confidence": {
-      "level": "low",
-      "score": 0.45,
+      "level": "high",
+      "score": 0.8,
       "sources": [
-        "prédite"
+        "allocine"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "Billie Melody",
+    "plex_release": "5 janvier 2027",
+    "tmdb_id": 1312311,
+    "poster_path": "/d5wzSNuXcYqmnukQrIFpl77ayN6.jpg",
+    "original_title": "Billie Melody",
+    "cinema_date": "9 septembre 2026",
+    "vote_average": 6,
+    "vote_count": 3,
+    "genres": [
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "allocine",
+    "confidence": {
+      "level": "high",
+      "score": 0.8,
+      "sources": [
+        "allocine"
       ]
     },
     "tier": "niche",
@@ -103,31 +174,53 @@
     "lead_studio": null
   },
   {
-    "title": "Billie, à la croisée des mondes",
-    "plex_release": "9 janvier 2027",
-    "tmdb_id": 1538497,
-    "poster_path": "/r2JzhxYaRlPgIndM6wGLJJftTmG.jpg",
-    "original_title": "Hexed",
-    "cinema_date": "25 novembre 2026",
-    "vote_average": 6.5,
-    "vote_count": 152,
+    "title": "Butterfly Jam",
+    "plex_release": "7 janvier 2027",
+    "tmdb_id": 920647,
+    "poster_path": "/51ZAUOiqz5HCMT1vkhiBocrrWLg.jpg",
+    "original_title": "Butterfly Jam",
+    "cinema_date": "7 octobre 2026",
+    "vote_average": 4.7,
+    "vote_count": 3,
     "genres": [
-      "Animation",
-      "Aventure",
-      "Fantastique",
-      "Familial",
-      "Comédie"
+      "Drame"
     ],
-    "is_french": false,
-    "source": "prédite",
+    "is_french": true,
+    "source": "allocine",
     "confidence": {
-      "level": "low",
-      "score": 0.45,
+      "level": "high",
+      "score": 0.8,
       "sources": [
-        "prédite"
+        "allocine"
       ]
     },
-    "tier": "blockbuster",
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
+    "title": "La vie d'une femme",
+    "plex_release": "9 janvier 2027",
+    "tmdb_id": 1258181,
+    "poster_path": "/9xAYLvWZGASDKJZjt5XgvD7ugsn.jpg",
+    "original_title": "La vie d'une femme",
+    "cinema_date": "9 septembre 2026",
+    "vote_average": 6.5,
+    "vote_count": 48,
+    "genres": [
+      "Drame",
+      "Comédie"
+    ],
+    "is_french": true,
+    "source": "officielle-allocine",
+    "confidence": {
+      "level": "high",
+      "score": 0.8,
+      "sources": [
+        "officielle-allocine",
+        "allocine"
+      ]
+    },
+    "tier": "niche",
     "lead_studio": null
   },
   {
@@ -143,12 +236,13 @@
       "Drame"
     ],
     "is_french": true,
-    "source": "prédite",
+    "source": "officielle-allocine",
     "confidence": {
-      "level": "low",
-      "score": 0.45,
+      "level": "high",
+      "score": 0.8,
       "sources": [
-        "prédite"
+        "officielle-allocine",
+        "allocine"
       ]
     },
     "tier": "niche",
@@ -167,36 +261,13 @@
       "Thriller"
     ],
     "is_french": true,
-    "source": "prédite",
+    "source": "officielle-allocine",
     "confidence": {
-      "level": "low",
-      "score": 0.45,
+      "level": "high",
+      "score": 0.8,
       "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
-    "title": "Garance",
-    "plex_release": "21 janvier 2027",
-    "tmdb_id": 1507877,
-    "poster_path": "/lPbCVN8Zlb95Bdney1hqGfgEbDV.jpg",
-    "original_title": "Garance",
-    "cinema_date": "23 septembre 2026",
-    "vote_average": 7.1,
-    "vote_count": 83,
-    "genres": [
-      "Drame"
-    ],
-    "is_french": true,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
+        "officielle-allocine",
+        "allocine"
       ]
     },
     "tier": "niche",
@@ -254,6 +325,31 @@
     "lead_studio": null
   },
   {
+    "title": "Garance",
+    "plex_release": "21 janvier 2027",
+    "tmdb_id": 1507877,
+    "poster_path": "/lPbCVN8Zlb95Bdney1hqGfgEbDV.jpg",
+    "original_title": "Garance",
+    "cinema_date": "23 septembre 2026",
+    "vote_average": 7.1,
+    "vote_count": 83,
+    "genres": [
+      "Drame"
+    ],
+    "is_french": true,
+    "source": "officielle-allocine",
+    "confidence": {
+      "level": "high",
+      "score": 0.8,
+      "sources": [
+        "officielle-allocine",
+        "allocine"
+      ]
+    },
+    "tier": "niche",
+    "lead_studio": null
+  },
+  {
     "title": "Kraken",
     "plex_release": "23 janvier 2027",
     "tmdb_id": 1571766,
@@ -276,6 +372,34 @@
     },
     "tier": "niche",
     "lead_studio": null
+  },
+  {
+    "title": "Billie, à la croisée des mondes",
+    "plex_release": "26 janvier 2027",
+    "tmdb_id": 1538497,
+    "poster_path": "/r2JzhxYaRlPgIndM6wGLJJftTmG.jpg",
+    "original_title": "Hexed",
+    "cinema_date": "25 novembre 2026",
+    "vote_average": 6.5,
+    "vote_count": 152,
+    "genres": [
+      "Animation",
+      "Aventure",
+      "Fantastique",
+      "Familial",
+      "Comédie"
+    ],
+    "is_french": false,
+    "source": "studio-mapped",
+    "confidence": {
+      "level": "medium",
+      "score": 0.62,
+      "sources": [
+        "studio-mapped"
+      ]
+    },
+    "tier": "blockbuster",
+    "lead_studio": "Walt Disney Animation Studios"
   },
   {
     "title": "Notre salut",
@@ -328,7 +452,7 @@
   },
   {
     "title": "Mémoire de fille",
-    "plex_release": "28 janvier 2027",
+    "plex_release": "30 janvier 2027",
     "tmdb_id": 1514891,
     "poster_path": "/eRpP2kcfhvjZPR8dnaUKQE563Dm.jpg",
     "original_title": "Mémoire de fille",
@@ -339,41 +463,16 @@
       "Drame"
     ],
     "is_french": true,
-    "source": "prédite",
+    "source": "officielle-allocine",
     "confidence": {
-      "level": "low",
-      "score": 0.45,
+      "level": "high",
+      "score": 0.8,
       "sources": [
-        "prédite"
+        "officielle-allocine",
+        "allocine"
       ]
     },
     "tier": "niche",
-    "lead_studio": null
-  },
-  {
-    "title": "Dune : Troisième partie",
-    "plex_release": "30 janvier 2027",
-    "tmdb_id": 1170608,
-    "poster_path": "/kAGuZsiwtwerp1ilWBBLqpWuQ6W.jpg",
-    "original_title": "Dune: Part Three",
-    "cinema_date": "16 décembre 2026",
-    "vote_average": 7.4,
-    "vote_count": 1115,
-    "genres": [
-      "Science-Fiction",
-      "Drame",
-      "Action"
-    ],
-    "is_french": false,
-    "source": "prédite",
-    "confidence": {
-      "level": "low",
-      "score": 0.45,
-      "sources": [
-        "prédite"
-      ]
-    },
-    "tier": "blockbuster",
     "lead_studio": null
   }
 ]
