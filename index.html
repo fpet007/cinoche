@@ -611,9 +611,9 @@ dialog::backdrop { background: rgba(4,6,22,.82); }
       const n = ecart(f.date), src = f.confidence?.sources || [f.source || ''];
       const a = (...noms) => noms.some(x => src.includes(x));
       const pourquoi = a('override-manuel') ? 'vérifiée à la main' : a('officielle-fr') ? 'annoncée officiellement en France' : a('officielle-us') ? 'annoncée officiellement aux États-Unis'
-        : a('maxblizz', 'bingebase', 'allocine', 'officielle-allocine') ? 'repérée sur un site spécialisé'
+        : a('maxblizz', 'bingebase', 'allocine', 'officielle-allocine', 'cinoche') ? 'repérée sur un site spécialisé'
         : a('studio-mapped') ? "calculée d'après les habitudes du studio, elle peut bouger" : 'calculée à partir de sa sortie au cinéma, elle peut bouger';
-      annonce = el('div', { class: 'annonce' }, el('b', {}, `${n < 0 ? 'Sorti en VOD le' : 'En VOD le'} ${dit(f.date, { weekday: 'long', day: 'numeric', month: 'long' })}`), el('span', {}, `C'est ${quand(n)}. `, `Date ${pourquoi}.`));
+      annonce = el('div', { class: 'annonce' }, el('b', {}, `${n < 0 ? 'Sorti ' : ''}${f.plateforme ? 'sur ' + f.plateforme : 'en VOD'} le ${dit(f.date, { weekday: 'long', day: 'numeric', month: 'long' })}`), el('span', {}, `C'est ${quand(n)}. `, `Date ${pourquoi}.`, f.version_fr === 'VFQ' ? ' Version québécoise (VFQ) confirmée.' : f.version_fr ? ' Version française confirmée.' : ''));
     }
     corps.replaceChildren(ecran, el('div', { class: 'contenu' },
       el('h2', { id: 'ficheTitre' }, titre),
