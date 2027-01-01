@@ -1,11 +1,23 @@
 /**
- * update-vod.js — v8.9
+ * update-vod.js — v9.0
  * =====================================================
  * Génère la liste des FILMS DE CINÉMA en VOD pour le mois en cours STRICT.
  * Plex FR — uniquement de vrais longs-métrages sortis en salle, avec un focus
  * blockbusters internationaux + films français + blockbusters VFQ.
  *
- * 🆕 NOUVEAUTÉS v8.9 (1er janv. 2027) :
+ * 🆕 NOUVEAUTÉS v9.0 (2 janv. 2027) :
+ * ─────────────────────────────────────────────────────────────────────────────
+ * ✅ cinoche.com (site québécois) : pour les films étrangers, il dit s'il existe
+ *    une version québécoise (VFQ) et donne la date de VOD au Québec.
+ *      - film avec version française + date dans le mois → ajouté, ou date corrigée
+ *      - film seulement en anglais (même sous-titré) → retiré de la liste
+ *      - VOD (achat, location) et plateformes (Netflix, Prime Video, Disney+...)
+ *      - jamais les sorties DVD et Blu-ray
+ *      - jamais les productions québécoises ; un film français de France qui sort
+ *        directement sur une plateforme est ajouté (« Tempête », Prime Video)
+ *    Si le site ne répond pas ou ne connaît pas le film, rien ne change.
+ *
+ * NOUVEAUTÉS v8.9 (1er janv. 2027) :
  * ─────────────────────────────────────────────────────────────────────────────
  * ✅ AlloCiné remis en marche : la date VOD est lue sur la fiche de chaque film
  *    (agenda ciné des semaines concernées → fiche → « Date de sortie VOD »).
@@ -114,6 +126,9 @@ const DELAYS = {
 // Cache TTLs
 const CACHE_TTL_HOURS     = 24;
 const MAXBLIZZ_TTL_HOURS  = 12;
+// v9.0 : cinoche.com, versions québécoises des films étrangers. false = ne plus le lire.
+const CINOCHE_ACTIF    = true;
+const CINOCHE_PAUSE_MS = 600;
 const ALLOCINE_TTL_HOURS  = 20;  // relu une fois par jour
 const BINGEBASE_TTL_HOURS = 10;  // calendrier US officiel, assez stable
 const API_DELAY_MS        = 130;
@@ -245,7 +260,7 @@ async function fetchTextWithRetry(url, retries = 3) {
     try {
       const res = await fetch(url, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; CinocheFR-Bot/8.9; +https://cinochefr.xyz)',
+          'User-Agent': 'Mozilla/5.0 (compatible; CinocheFR-Bot/9.0; +https://cinochefr.xyz)',
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
           'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8',
         },
@@ -538,6 +553,11 @@ function computeConfidence({ source, crossConfirmedBy }) {
   // 5. AlloCiné seul, ou date corrigée par AlloCiné (v8.8 : tombait avant en « low »)
   if (source === 'allocine' || source === 'officielle-allocine') {
     return { level: 'high', score: 0.80, sources };
+  }
+
+  // 5b. Date de VOD au Québec (cinoche.com)
+  if (source === 'cinoche') {
+    return { level: set.size > 1 ? 'very-high' : 'high', score: set.size > 1 ? 0.90 : 0.80, sources };
   }
 
   // 6. Prédite avec mapping studio
@@ -1057,6 +1077,133 @@ function ficheFilm(details, date, source) {
   };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// MODULE CINOCHE.COM — versions québécoises (VFQ) et dates de VOD au Québec
+// ═══════════════════════════════════════════════════════════════════════════════
+const CINOCHE = 'https://www.cinoche.com';
+
+// Les pages du site contiennent leurs données dans un tableau où chaque valeur
+// renvoie à une autre par son numéro : on les remet à plat.
+function donneesCinoche(html) {
+  const m = html.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  return m ? JSON.parse(m[1]) : null;
+}
+function lireValeur(d, i, profondeur = 0) {
+  const x = Number.isInteger(i) && i >= 0 && i < d.length ? d[i] : null;
+  if (x === null || typeof x !== 'object' || profondeur > 6) return x;
+  if (Array.isArray(x)) {
+    if (/^(Shallow)?(Reactive|Ref)$/.test(x[0])) return lireValeur(d, x[1], profondeur);
+    return x.map((v) => lireValeur(d, v, profondeur + 1));
+  }
+  return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, lireValeur(d, v, profondeur + 1)]));
+}
+
+// Fiche d'un film → ce qui nous intéresse, ou null si la page n'existe pas
+async function ficheCinoche(slug) {
+  let html;
+  try { html = await fetchTextWithRetry(`${CINOCHE}/films/${slug}`, 2); }
+  catch (err) { if (/HTTP 404/.test(err.message)) return null; throw err; }
+  finally { await sleep(CINOCHE_PAUSE_MS); }
+  const d = donneesCinoche(html);
+  const brut = d?.find((x) => x && typeof x === 'object' && !Array.isArray(x) && 'releases' in x && 'versions' in x && 'countries' in x);
+  if (!brut) return null;
+  const lire = (k) => lireValeur(d, brut[k]);
+  const versions = (lire('versions') || []).filter(Boolean);
+  const abrege   = (v) => v.type?.abbreviation || '';
+  const vf       = versions.filter((v) => abrege(v) === 'v.f.');
+  // « online » = VOD et plateformes. Les DVD et Blu-ray (« physical ») ne sont jamais lus.
+  const enLigne = (lire('releases') || [])
+    .filter((r) => (r.types || []).some((t) => t.channel === 'online'))
+    .map((r) => ({ date: new Date(`${r.release_date}T12:00:00Z`), noms: (r.broadcasters || []).map((b) => b.name).filter(Boolean) }))
+    .filter((r) => !isNaN(r.date)).sort((a, b) => a.date - b.date);
+  const premiere   = enLigne[0];
+  const plateforme = premiere?.noms.length && !premiere.noms.some((n) => /vid[ée]o sur demande/i.test(n)) ? premiere.noms.join(', ') : null;
+  return {
+    titre       : lire('original_title') || '',
+    titres      : [lire('original_title'), ...versions.map((v) => v.title)].map(normalizeTitle),
+    annee       : lire('release_year'),
+    imdb        : lire('imdb_id'),
+    versions    : versions.map(abrege).filter(Boolean),
+    enFrancais  : versions.some((v) => abrege(v) === 'v.o.f.'),   // tourné en français
+    vf          : vf.length > 0,
+    vfq         : vf.some((v) => v.dubbing_country?.iso_code === 'CAN'),
+    vod         : premiere?.date || null,                         // 1re date en ligne, tous modes confondus
+    plateforme,                                                   // « Netflix »... si le film n'est que là
+    deFrance    : (lire('countries') || []).some((c) => c.iso_code === 'FRA'),
+  };
+}
+
+async function enrichWithCinoche({ finalResults, monthStart, monthEnd, cache }) {
+  log('\n  📡  Versions québécoises (cinoche.com) :');
+  const moisVoulu = `${monthStart.getFullYear()}-${String(monthStart.getMonth() + 1).padStart(2, '0')}`;
+
+  // 1. Le calendrier des sorties numériques du mois
+  const html = await fetchTextWithRetry(`${CINOCHE}/films/numerique`, 2);
+  const d = donneesCinoche(html);
+  if (!d) throw new Error('page illisible');
+  const slugs = html.includes(`movies-digital-${moisVoulu}`)
+    ? [...new Set(d.filter((x) => x && typeof x === 'object' && !Array.isArray(x) && 'original_title' in x && 'slug' in x).map((x) => d[x.slug]))].filter((x) => typeof x === 'string')
+    : [];
+  const fiches = [];
+  for (const slug of slugs) { const f = await ficheCinoche(slug); if (f) fiches.push(f); }
+  log(`     ✓ ${fiches.length} sorties numériques lues pour ${moisVoulu}`);
+
+  let confirmes = 0, corriges = 0, ajoutes = 0, retires = 0;
+  const retirer = (film, pourquoi) => {
+    finalResults.splice(finalResults.indexOf(film), 1);
+    retires++;
+    log(`     ➖ "${film.title}" : ${pourquoi}`);
+  };
+
+  // 2. Les films étrangers déjà dans la liste : ont-ils une version française au Québec ?
+  for (const film of finalResults.filter((f) => !f.is_french && f.source !== 'override-manuel')) {
+    const noms  = [film.title, film.original_title].map(normalizeTitle);
+    const annee = new Date(film._sortDate).getFullYear();
+    const lui   = (f) => f && Math.abs(annee - f.annee) <= 1 && f.titres.some((t) => noms.includes(t));
+    let f = fiches.find(lui);
+    const adresse = (film.original_title || film.title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    for (const essai of f ? [] : [adresse, `${adresse}-1`]) { const x = await ficheCinoche(essai); if (lui(x)) { f = x; break; } }
+    if (!f) { log(`     ? "${film.title}" : pas trouvé sur cinoche.com, laissé tel quel`); continue; }
+
+    if (!f.vf && !f.enFrancais) { retirer(film, `seulement en anglais au Québec (${f.versions.join(', ')})`); continue; }
+    film.version_fr = f.vfq ? 'VFQ' : 'VF';
+    if (f.plateforme) film.plateforme = f.plateforme;
+    if (!f.vod) { vlog(`     · "${film.title}" : version française trouvée, pas encore de date`); continue; }
+    if (f.vod < monthStart || f.vod > monthEnd) { retirer(film, `VOD au Québec le ${formatDateFR(f.vod)}, hors du mois`); continue; }
+    film._crossConfirmedBy = [...new Set([...(film._crossConfirmedBy || []), 'cinoche'])];
+    if (film.plex_release === formatDateFR(f.vod)) { confirmes++; log(`     ✓ "${film.title}" confirmé le ${film.plex_release}${f.vfq ? ' (VFQ)' : ''}`); continue; }
+    log(`     ↻ "${film.title}" : ${film.plex_release} → ${formatDateFR(f.vod)}`);
+    film.plex_release = formatDateFR(f.vod);
+    film._sortDate    = f.vod.getTime();
+    film.source       = 'cinoche';
+    corriges++;
+  }
+
+  // 3. Les films du calendrier qui manquent
+  for (const f of fiches) {
+    const francaisDeFrance = f.enFrancais && f.deFrance && f.plateforme;   // les autres films français viennent d'AlloCiné
+    if (!(f.enFrancais ? francaisDeFrance : f.vf) || !f.vod || f.vod < monthStart || f.vod > monthEnd || !f.imdb) continue;
+    let details;
+    try {
+      const trouve = (await fetchWithRetry(`https://api.themoviedb.org/3/find/tt${String(f.imdb).padStart(7, '0')}?api_key=${TMDB_API_KEY}&external_source=imdb_id`))?.movie_results?.[0];
+      if (!trouve) { log(`     ✗ "${f.titre}" : pas trouvé sur TMDB`); continue; }
+      if (finalResults.some((x) => x.tmdb_id === trouve.id)) continue;
+      details = await fetchMovieDetails(trouve.id, cache);
+      await sleep(API_DELAY_MS);
+    } catch { continue; }
+    if (hasExcludedGenre(details) || isTelefilmByTitle(details) || isSpectacle(details) || isTooShort(details)
+        || isQuebecLocalProduction(details)) continue;
+    finalResults.push({
+      ...ficheFilm(details, f.vod, 'cinoche'),
+      ...(f.enFrancais ? {} : { version_fr: f.vfq ? 'VFQ' : 'VF' }),
+      ...(f.plateforme ? { plateforme: f.plateforme } : {}),
+    });
+    ajoutes++;
+    log(`     ➕ ${details.title} → ${formatDateFR(f.vod)} (${f.enFrancais ? 'film français' : f.vfq ? 'VFQ' : 'VF'}${f.plateforme ? `, ${f.plateforme}` : ''})`);
+  }
+  log(`     📊 ${confirmes} confirmés, ${corriges} corrigés, ${ajoutes} ajoutés, ${retires} retirés`);
+}
+
 // v8.9 : films ajoutés à la main dans overrides.json grâce à leur "tmdb_id"
 async function ajouterOverrides({ finalResults, monthStart, monthEnd, cache, overrides }) {
   for (const [titre, o] of Object.entries(overrides)) {
@@ -1424,7 +1571,7 @@ async function enrichWithMaxblizz({ finalResults, monthStart, monthEnd, cache, o
 
 async function updateVOD() {
   const t0 = Date.now();
-  log('🎬  updateVOD v8.9 — démarrage...');
+  log('🎬  updateVOD v9.0 — démarrage...');
   if (DRY_RUN)  log('   ⚙️  Mode --dry-run actif : aucune écriture du JSON final');
   if (VERBOSE)  log('   ⚙️  Mode --verbose actif : logs détaillés');
   log('');
@@ -1597,6 +1744,14 @@ async function updateVOD() {
   if (ALLOCINE_ACTIF) {
     try { await enrichWithAllocine({ finalResults, monthStart, monthEnd, cache }); }
     catch (err) { console.warn(`     ⚠️  AlloCiné sauté : ${err.message}`); }
+  }
+  if (CINOCHE_ACTIF) {
+    const copie = finalResults.map((f) => ({ ...f }));
+    try { await enrichWithCinoche({ finalResults, monthStart, monthEnd, cache }); }
+    catch (err) {   // panne en cours de route : on revient à la liste d'avant
+      finalResults.splice(0, finalResults.length, ...copie);
+      console.warn(`     ⚠️  cinoche.com sauté : ${err.message}`);
+    }
   }
   await ajouterOverrides({ finalResults, monthStart, monthEnd, cache, overrides });
 
