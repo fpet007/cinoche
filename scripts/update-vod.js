@@ -1,11 +1,25 @@
 /**
- * update-vod.js — v8.8
+ * update-vod.js — v8.9
  * =====================================================
  * Génère la liste des FILMS DE CINÉMA en VOD pour le mois en cours STRICT.
  * Plex FR — uniquement de vrais longs-métrages sortis en salle, avec un focus
  * blockbusters internationaux + films français + blockbusters VFQ.
  *
- * 🆕 NOUVEAUTÉS v8.8 (24 déc. 2026) :
+ * 🆕 NOUVEAUTÉS v8.9 (1er janv. 2027) :
+ * ─────────────────────────────────────────────────────────────────────────────
+ * ✅ AlloCiné remis en marche : la date VOD est lue sur la fiche de chaque film
+ *    (agenda ciné des semaines concernées → fiche → « Date de sortie VOD »).
+ *    Elle remplace l'estimation à 120 jours pour les films français.
+ *    Avant : « La Frappe » (ciné le 2 sept.) était estimée au 31 décembre, donc
+ *    absente de janvier, alors qu'AlloCiné annonce le 5 janvier.
+ * ✅ Petits films français peu connus de TMDB (« Billie Melody ») : gardés si
+ *    AlloCiné donne leur date.
+ * ✅ Film américain sans date : estimation décalée au mardi suivant (jour des
+ *    sorties digitales). « Dune 3 » : 2 février au lieu du 30 janvier.
+ * ✅ Disney Animation : 62 jours (le numéro du studio était faux, donc 45 jours).
+ * ✅ overrides.json : avec "tmdb_id", le film est ajouté même s'il est filtré.
+ *
+ * NOUVEAUTÉS v8.8 (rappel) :
  * ─────────────────────────────────────────────────────────────────────────────
  * ✅ MaxBlizz : la date du DVD / Blu-ray n'est plus prise pour la date VOD
  *    (ex : Spider-Man, VOD le 6 octobre, était annoncé le 15 décembre = le DVD).
@@ -100,7 +114,7 @@ const DELAYS = {
 // Cache TTLs
 const CACHE_TTL_HOURS     = 24;
 const MAXBLIZZ_TTL_HOURS  = 12;
-const ALLOCINE_TTL_HOURS  = 8;   // FR : peut bouger plus souvent
+const ALLOCINE_TTL_HOURS  = 20;  // relu une fois par jour
 const BINGEBASE_TTL_HOURS = 10;  // calendrier US officiel, assez stable
 const API_DELAY_MS        = 130;
 const MAX_PAGES_PER_ENDPOINT = 6;
@@ -109,8 +123,10 @@ const MIN_RUNTIME         = 40;
 // 🆕 v8.6 : nombre de pages de la liste MaxBlizz à parcourir
 const MAXBLIZZ_LIST_PAGES = 3;
 
-// v8.8 : les pages VOD d'AlloCiné n'existent plus. Remettre à true si on trouve une nouvelle page.
-const ALLOCINE_ACTIF = false;
+// v8.9 : AlloCiné lu film par film (agenda ciné puis fiche). false = ne plus lire AlloCiné.
+const ALLOCINE_ACTIF = true;
+const ALLOCINE_PAUSE_MS = 300;             // pause entre deux pages, pour ne pas surcharger le site
+const ALLOCINE_SEMAINES = [150, 88];       // sorties ciné lues : de 150 j avant le début du mois à 88 j avant la fin
 
 // v8.8 : en dessous de ce nombre de films, la liste est jugée anormale et n'est pas publiée
 const MIN_FILMS = 3;
@@ -126,7 +142,8 @@ const STUDIO_VOD_DELAYS = {
   7521  : 85,  // Lucasfilm
   127928: 75,  // 20th Century Studios
   43924 : 75,  // Searchlight Pictures
-  10342 : 80,  // Walt Disney Animation Studios
+  6125  : 62,  // Walt Disney Animation Studios (Vaiana 2, Zootopie 2 : 62 jours)
+  158526: 62,  // Walt Disney Animation Studios (2e fiche TMDB)
   // Warner Bros — fenêtre moyenne
   174   : 55,  // Warner Bros
   9993  : 55,  // DC Studios / DC Entertainment
@@ -228,7 +245,7 @@ async function fetchTextWithRetry(url, retries = 3) {
     try {
       const res = await fetch(url, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; CinocheFR-Bot/8.0; +https://cinochefr.space)',
+          'User-Agent': 'Mozilla/5.0 (compatible; CinocheFR-Bot/8.9; +https://cinochefr.xyz)',
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
           'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.8',
         },
@@ -438,6 +455,13 @@ function classifyTier(details) {
   return { tier, score, breakdown: { budgetScore, popScore, voteScore, revScore } };
 }
 
+// v8.9 : les sorties digitales américaines tombent presque toujours un mardi
+function mardiSuivant(date) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + ((2 - d.getDay() + 7) % 7));
+  return d;
+}
+
 // ─── Prédiction VOD avec mapping studio ───────────────────────────────────────
 function predictVODDate(cinemaDate, details, isFrench) {
   if (isFrench) {
@@ -456,7 +480,7 @@ function predictVODDate(cinemaDate, details, isFrench) {
     const vod = new Date(cinemaDate);
     vod.setDate(vod.getDate() + lead.delay);
     return {
-      date     : vod,
+      date     : mardiSuivant(vod),
       delay    : lead.delay,
       method   : 'studio-mapped',
       leadStudio: lead.name,
@@ -465,7 +489,7 @@ function predictVODDate(cinemaDate, details, isFrench) {
 
   const vod = new Date(cinemaDate);
   vod.setDate(vod.getDate() + DELAYS.AMERICAN);
-  return { date: vod, delay: DELAYS.AMERICAN, method: 'us-generic' };
+  return { date: mardiSuivant(vod), delay: DELAYS.AMERICAN, method: 'us-generic' };
 }
 
 // ─── Scoring de confiance ─────────────────────────────────────────────────────
@@ -845,224 +869,205 @@ async function fetchMaxblizzReleases() {
 // MODULE ALLOCINE — Triangulation FR
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const ALLOCINE_URLS = [
-  'https://www.allocine.fr/video/aladelocation/',
-  'https://www.allocine.fr/video/aladevente/',
-];
+const ALLOCINE = 'https://www.allocine.fr';
 
-const FR_MONTHS = {
-  'janvier'  :  0, 'février' :  1, 'fevrier' :  1, 'mars'     :  2,
-  'avril'    :  3, 'mai'     :  4, 'juin'    :  5, 'juillet'  :  6,
-  'août'     :  7, 'aout'    :  7, 'septembre':  8, 'octobre' :  9,
-  'novembre' : 10, 'décembre': 11, 'decembre': 11,
-};
-
-/**
- * Parse une date FR sous forme texte : "15 mai 2026", "1er avril 2026", etc.
- */
-function parseFrenchDate(text, fallbackYear = new Date().getFullYear()) {
-  if (!text) return null;
-  const cleaned = text.toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/1er/g, '1');
-  const rx = /(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?:\s+(\d{4}))?/g;
-  const candidates = [];
-  let m;
-  while ((m = rx.exec(cleaned)) !== null) {
-    const day   = parseInt(m[1], 10);
-    const month = FR_MONTHS[m[2]];
-    const year  = m[3] ? parseInt(m[3], 10) : fallbackYear;
-    if (month === undefined || day < 1 || day > 31) continue;
-    const d = new Date(Date.UTC(year, month, day, 12, 0, 0));
-    if (!isNaN(d)) candidates.push(d);
-  }
-  if (!candidates.length) return null;
-  return candidates.sort((a, b) => a - b)[0];
+function decoderHtml(t) {
+  return t.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&(amp|quot|apos|nbsp|lt|gt);/g, (_, n) => ({ amp: '&', quot: '"', apos: "'", nbsp: ' ', lt: '<', gt: '>' }[n]))
+    .replace(/\s+/g, ' ').trim();
 }
 
-/**
- * Extrait des { title, date } depuis le HTML d'une page AlloCiné VOD.
- */
-function parseAllocineHtml(html) {
-  const items = [];
-  const seenTitles = new Set();
-
-  // Pattern 1 : structure "fiche film" type meta-title + meta-date
-  const filmCardRegex = /<a[^>]*class="[^"]*meta-title-link[^"]*"[^>]*>([^<]{2,100})<\/a>([\s\S]{0,800}?)(?=<a[^>]*class="[^"]*meta-title-link|$)/gi;
-  let m;
-  while ((m = filmCardRegex.exec(html)) !== null) {
-    const rawTitle = m[1].trim();
-    const context  = m[2];
-    if (!rawTitle || seenTitles.has(rawTitle.toLowerCase())) continue;
-
-    const date = parseFrenchDate(context);
-    if (!date) continue;
-    seenTitles.add(rawTitle.toLowerCase());
-    items.push({ title: rawTitle, date });
+// Les mercredis dont les films peuvent arriver en VOD pendant le mois
+function semainesAllocine(monthStart, monthEnd) {
+  const d = new Date(monthStart); d.setDate(d.getDate() - ALLOCINE_SEMAINES[0]);
+  d.setDate(d.getDate() + ((3 - d.getDay() + 7) % 7));
+  const fin = new Date(monthEnd); fin.setDate(fin.getDate() - ALLOCINE_SEMAINES[1]);
+  const liste = [];
+  for (; d <= fin; d.setDate(d.getDate() + 7)) {
+    liste.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
   }
-
-  // Pattern 2 : fallback générique
-  if (items.length < 3) {
-    const fallbackRegex = /<a[^>]+href="\/film\/fichefilm[^"]+"[^>]*>([^<]{2,100})<\/a>([\s\S]{0,500}?)(sortie|vod|disponibilit[ée])[^<]{0,50}(\d{1,2}\s+(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre)(?:\s+\d{4})?)/gi;
-    while ((m = fallbackRegex.exec(html)) !== null) {
-      const rawTitle = m[1].trim();
-      if (!rawTitle || seenTitles.has(rawTitle.toLowerCase())) continue;
-      const date = parseFrenchDate(m[4]);
-      if (!date) continue;
-      seenTitles.add(rawTitle.toLowerCase());
-      items.push({ title: rawTitle, date });
-    }
-  }
-
-  return items;
+  return liste;
 }
 
-async function fetchAllocineReleases() {
-  const PARSER_VERSION = 1;
+// Page « agenda » d'une semaine → [{ id, title }], sans les documentaires ni les spectacles filmés
+function lireAgendaAllocine(html) {
+  const films = new Map();
+  const rx = /<a[^>]*class="[^"]*meta-title-link[^"]*"[^>]*href="\/film\/fichefilm_gen_cfilm=(\d+)\.html"[^>]*>([^<]+)<\/a>([\s\S]{0,1500})/g;
+  for (const m of html.matchAll(rx)) {
+    const infos = m[3].split('meta-body-direction')[0];
+    if (/>(Documentaire|Concert|Opéra|Ballet|Spectacle|Divers|Evénement|Événement)</i.test(infos)) continue;
+    if (!films.has(m[1])) films.set(m[1], { id: m[1], title: decoderHtml(m[2]) });
+  }
+  return [...films.values()];
+}
+
+// Fiche d'un film → date VOD annoncée (ou null)
+function lireFicheAllocine(html) {
+  const texte = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const m = texte.match(/Date de sortie VOD\s+(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1], 12)) : null;
+}
+
+async function fetchAllocineReleases(monthStart, monthEnd) {
+  const PARSER_VERSION = 2;
+  const mois  = ymd(new Date(monthStart.getTime() + 43200000));
   const cache = loadAllocineCache();
-  const cacheValid = cache._parserVersion === PARSER_VERSION;
-  const fresh = cacheValid && cache._cachedAt
-    && (Date.now() - cache._cachedAt) / 3600000 < ALLOCINE_TTL_HOURS;
-
-  if (fresh && Array.isArray(cache.releases)) {
-    log(`  💾 AlloCiné : cache valide (${cache.releases.length} entrées)`);
+  if (cache._parserVersion === PARSER_VERSION && cache.mois === mois && cache.releases?.length
+      && isCacheEntryFresh(cache, ALLOCINE_TTL_HOURS)) {
+    log(`  💾 AlloCiné : cache valide (${cache.releases.length} dates)`);
     return cache.releases.map((r) => ({ ...r, date: new Date(r.date) }));
   }
 
-  log(`  🌐 AlloCiné : scraping en cours...`);
+  const semaines = semainesAllocine(monthStart, monthEnd);
+  log(`  🌐 AlloCiné : sorties ciné du ${semaines[0]} au ${semaines[semaines.length - 1]}...`);
   const releases = [];
-  const seen = new Set();
+  const vus = new Set();
+  let pages = 0, rates = 0;
 
-  for (const url of ALLOCINE_URLS) {
+  for (const semaine of semaines) {
+    let films = [];
     try {
-      await sleep(400);
-      const html = await fetchTextWithRetry(url, 2);
-      const items = parseAllocineHtml(html);
-      vlog(`     ${path.basename(url, '/')} : ${items.length} films extraits`);
-      for (const it of items) {
-        const key = normalizeTitle(it.title);
-        if (!key || seen.has(key)) continue;
-        seen.add(key);
-        releases.push({ title: it.title, date: it.date, source_url: url });
-      }
-    } catch (err) {
-      console.warn(`     ⚠️  ${url} échoué : ${err.message}`);
+      films = lireAgendaAllocine(await fetchTextWithRetry(`${ALLOCINE}/film/agenda/sem-${semaine}/`, 2));
+    } catch (err) { rates++; console.warn(`     ⚠️  agenda ${semaine} : ${err.message}`); }
+    await sleep(ALLOCINE_PAUSE_MS);
+
+    for (const f of films) {
+      if (vus.has(f.id)) continue;
+      vus.add(f.id);
+      // AlloCiné refuse tout : on n'insiste pas, l'estimation habituelle prend le relais
+      if (rates >= 8 && rates > pages) { console.warn('     ⚠️  AlloCiné ne répond pas bien : on continue sans.'); return releases; }
+      try {
+        const date = lireFicheAllocine(await fetchTextWithRetry(`${ALLOCINE}/film/fichefilm_gen_cfilm=${f.id}.html`, 2));
+        pages++;
+        if (date) releases.push({ title: f.title, date, cine: semaine });
+      } catch (err) { rates++; vlog(`     ⚠️  ${f.title} : ${err.message}`); }
+      await sleep(ALLOCINE_PAUSE_MS);
     }
   }
 
-  log(`     ✓ ${releases.length} films AlloCiné extraits (dédupliqués)`);
-  saveAllocineCache({
-    _parserVersion: PARSER_VERSION,
-    _cachedAt: Date.now(),
-    releases: releases.map((r) => ({ ...r, date: r.date.toISOString() })),
-  });
-
+  log(`     ✓ ${pages} fiches lues, ${releases.length} avec une date VOD${rates ? `, ${rates} échecs` : ''}`);
+  if (releases.length) saveAllocineCache({ _parserVersion: PARSER_VERSION, _cachedAt: Date.now(), mois, releases });
   return releases;
 }
 
+// Le titre doit être identique ET la sortie ciné française tomber la même semaine (à 3 semaines près)
+async function tmdbPourAllocine(ac, cache) {
+  let data;
+  try {
+    data = await fetchWithRetry(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&language=fr-FR&include_adult=false&query=${encodeURIComponent(ac.title)}`);
+  } catch { return null; }
+  const voulu = normalizeTitle(ac.title);
+  const memes = (data?.results || []).filter((r) => [r.title, r.original_title].some((t) => normalizeTitle(t) === voulu)).slice(0, 5);
+  for (const r of memes) {
+    try {
+      const details = await fetchMovieDetails(r.id, cache);
+      await sleep(API_DELAY_MS);
+      const cine = getTheatricalDateFR(details.release_dates);
+      if (cine && Math.abs(cine - new Date(ac.cine)) / 86400000 <= 21) return { hit: r, details };
+    } catch { /* fiche illisible : on passe à la suivante */ }
+  }
+  return null;
+}
+
+// Déjà sorti en digital aux États-Unis ou au Canada avant ce mois-ci (donc déjà passé en VFQ)
+function dejaEnDigital(details, monthStart) {
+  return (details.release_dates?.results || [])
+    .filter((r) => ['US', 'CA', 'FR'].includes(r.iso_3166_1))
+    .some((r) => r.release_dates.some((rd) => rd.type === 4 && new Date(rd.release_date) < monthStart));
+}
+
 async function enrichWithAllocine({ finalResults, monthStart, monthEnd, cache }) {
-  log('\n  📡  Cross-référence AlloCiné (triangulation FR) :');
-  const allocineReleases = await fetchAllocineReleases();
-  if (allocineReleases.length === 0) {
-    log('     (aucune donnée AlloCiné — on saute)');
-    return { confirmed: 0, added: 0, corrected: 0 };
-  }
-
-  const existingByTitle = new Map();
-  for (const r of finalResults) {
-    existingByTitle.set(normalizeTitle(r.title), r);
-    if (r.original_title) existingByTitle.set(normalizeTitle(r.original_title), r);
-  }
-
-  let confirmed = 0, added = 0, corrected = 0, skipped = 0;
+  log('\n  📡  Dates VOD AlloCiné :');
+  const allocineReleases = await fetchAllocineReleases(monthStart, monthEnd);
+  let confirmed = 0, added = 0, corrected = 0, removed = 0, skipped = 0;
 
   for (const ac of allocineReleases) {
-    if (ac.date < monthStart || ac.date > monthEnd) { skipped++; continue; }
-
-    const key = normalizeTitle(ac.title);
-    const existing = existingByTitle.get(key);
+    const key      = normalizeTitle(ac.title);
+    const dansMois = ac.date >= monthStart && ac.date <= monthEnd;
+    const existing = finalResults.find((r) => normalizeTitle(r.title) === key || normalizeTitle(r.original_title) === key);
 
     if (existing) {
-      existing._crossConfirmedBy = existing._crossConfirmedBy || [];
-      if (!existing._crossConfirmedBy.includes('allocine')) {
-        existing._crossConfirmedBy.push('allocine');
-        confirmed++;
-
-        const diffDays = Math.abs(existing._sortDate - ac.date.getTime()) / 86400000;
-        if (diffDays > 5 && (existing.source === 'studio-mapped' || existing.source === 'prédite' || existing.source === 'maxblizz')) {
-          const oldDate = existing.plex_release;
-          existing.plex_release = formatDateFR(ac.date);
-          existing._sortDate    = ac.date.getTime();
-          existing.source       = 'officielle-allocine';
-          corrected++;
-          log(`     ↻ "${existing.title}" : ${oldDate} → ${formatDateFR(ac.date)} (AlloCiné prime)`);
-        } else {
-          vlog(`     ✓ Confirmation "${existing.title}" → ${formatDateFR(ac.date)}`);
-        }
+      if (existing.source === 'override-manuel') continue;   // la correction manuelle passe avant tout
+      const estimee = existing.source === 'prédite' || existing.source === 'studio-mapped';
+      if (!existing.is_french && !dansMois) continue;         // la VOD américaine arrive avant la française
+      if (!dansMois) {
+        if (!estimee) continue;
+        finalResults.splice(finalResults.indexOf(existing), 1);
+        removed++;
+        log(`     ➖ "${existing.title}" : AlloCiné annonce le ${formatDateFR(ac.date)}, hors du mois`);
+        continue;
       }
+      existing._crossConfirmedBy = [...new Set([...(existing._crossConfirmedBy || []), 'allocine'])];
+      if (!estimee) { confirmed++; continue; }
+      const oldDate = existing.plex_release;
+      existing.plex_release = formatDateFR(ac.date);
+      existing._sortDate    = ac.date.getTime();
+      existing.source       = 'officielle-allocine';
+      if (oldDate === existing.plex_release) { confirmed++; vlog(`     ✓ "${existing.title}" confirmé le ${oldDate}`); }
+      else { corrected++; log(`     ↻ "${existing.title}" : ${oldDate} → ${existing.plex_release}`); }
       continue;
     }
 
-    const tmdbHit = await tmdbSearchByTitle(ac.title);
+    if (!dansMois) { skipped++; continue; }
+    const trouve = await tmdbPourAllocine(ac, cache);
     await sleep(API_DELAY_MS);
-    if (!tmdbHit) {
-      vlog(`     ✗ TMDB sans match pour "${ac.title}"`);
-      skipped++;
-      continue;
-    }
+    if (!trouve) { log(`     ✗ "${ac.title}" (${formatDateFR(ac.date)}) : pas trouvé sur TMDB`); skipped++; continue; }
 
-    let details;
-    try {
-      details = await fetchMovieDetails(tmdbHit.id, cache);
-      await sleep(API_DELAY_MS);
-    } catch {
-      skipped++; continue;
-    }
+    const { hit, details } = trouve;
+    if (finalResults.some((r) => r.tmdb_id === hit.id)) { skipped++; continue; }
+    if (hasExcludedGenre(details) || isTelefilmByTitle(details) || isSpectacle(details) || isTooShort(details) || isQuebecLocalProduction(details)) { skipped++; continue; }
 
-    if (hasExcludedGenre(details))       { skipped++; continue; }
-    if (isTelefilmByTitle(details))      { skipped++; continue; }
-    if (isSpectacle(details))            { skipped++; continue; }
-    if (isQuebecLocalProduction(details)){ skipped++; continue; }
-
-    // v8.4 : source curatée → on ne jette plus sur le tier
     const isFrench = isFrenchProduction(details);
     const tierInfo = classifyTier(details);
-    if (!isFrench && tierInfo.tier === 'niche') {
-      vlog(`     ⚠️  "${tmdbHit.title}" tier=niche (score=${tierInfo.score}) mais conservé (source AlloCiné confirmée)`);
-    }
+    if (!isFrench && dejaEnDigital(details, monthStart)) { vlog(`     · "${ac.title}" déjà sorti en digital aux États-Unis`); skipped++; continue; }
+    if (!isFrench && tierInfo.tier === 'niche') { vlog(`     🚫 "${ac.title}" (${formatDateFR(ac.date)}) : petit film étranger`); skipped++; continue; }
 
-    const cinemaDateFR = getTheatricalDateFR(details.release_dates);
-    const cinemaDate   = cinemaDateFR ?? (details.release_date ? new Date(details.release_date) : null);
-    const studios      = details.production_companies || [];
-    const leadStudio   = studios.find((s) => STUDIO_VOD_DELAYS[s.id]);
-
-    finalResults.push({
-      title          : details.title || tmdbHit.title,
-      plex_release   : formatDateFR(ac.date),
-      tmdb_id        : tmdbHit.id,
-      poster_path    : details.poster_path || tmdbHit.poster_path,
-      original_title : details.original_title || tmdbHit.original_title,
-      cinema_date    : cinemaDate ? formatDateFR(cinemaDate) : null,
-      vote_average   : Math.round((details.vote_average ?? 0) * 10) / 10,
-      vote_count     : details.vote_count ?? 0,
-      genres         : (details.genres || []).map((g) => g.name),
-      is_french      : isFrench,
-      source         : 'allocine',
-      _tier          : tierInfo.tier,
-      _tierScore     : tierInfo.score,
-      _leadStudio    : leadStudio?.name || null,
-      _sortDate      : ac.date.getTime(),
-      _popularity    : details.popularity ?? 0,
-      _crossConfirmedBy: [],
-    });
-
-    log(`     ➕ Ajouté via AlloCiné : ${details.title || tmdbHit.title} → ${formatDateFR(ac.date)} [${tierInfo.tier}]`);
+    finalResults.push(ficheFilm(details, ac.date, 'allocine'));
+    log(`     ➕ ${details.title} → ${formatDateFR(ac.date)}`);
     added++;
-    existingByTitle.set(key, finalResults[finalResults.length - 1]);
   }
 
-  log(`     📊 ${confirmed} confirmations, ${corrected} dates corrigées, ${added} ajouts, ${skipped} ignorés`);
+  log(`     📊 ${confirmed} confirmées, ${corrected} corrigées, ${added} ajoutés, ${removed} retirés, ${skipped} ignorés`);
   return { confirmed, added, corrected };
+}
+
+// Une ligne de la liste finale à partir d'une fiche TMDB
+function ficheFilm(details, date, source) {
+  const cinemaDate = getTheatricalDateFR(details.release_dates) ?? (details.release_date ? new Date(details.release_date) : null);
+  const tierInfo   = classifyTier(details);
+  return {
+    title          : details.title,
+    plex_release   : formatDateFR(date),
+    tmdb_id        : details.id,
+    poster_path    : details.poster_path,
+    original_title : details.original_title,
+    cinema_date    : cinemaDate ? formatDateFR(cinemaDate) : null,
+    vote_average   : Math.round((details.vote_average ?? 0) * 10) / 10,
+    vote_count     : details.vote_count ?? 0,
+    genres         : (details.genres || []).map((g) => g.name),
+    is_french      : isFrenchProduction(details),
+    source,
+    _tier          : tierInfo.tier,
+    _tierScore     : tierInfo.score,
+    _leadStudio    : null,
+    _sortDate      : date.getTime(),
+    _popularity    : details.popularity ?? 0,
+    _crossConfirmedBy: [],
+  };
+}
+
+// v8.9 : films ajoutés à la main dans overrides.json grâce à leur "tmdb_id"
+async function ajouterOverrides({ finalResults, monthStart, monthEnd, cache, overrides }) {
+  for (const [titre, o] of Object.entries(overrides)) {
+    const date = new Date(`${o.date}T12:00:00Z`);
+    if (!o.tmdb_id || isNaN(date) || date < monthStart || date > monthEnd) continue;
+    if (finalResults.some((r) => r.tmdb_id === o.tmdb_id)) continue;
+    try {
+      finalResults.push(ficheFilm(await fetchMovieDetails(o.tmdb_id, cache), date, 'override-manuel'));
+      log(`     ★ Ajouté à la main : ${titre} → ${formatDateFR(date)}`);
+    } catch (err) { console.warn(`     ⚠️  "${titre}" : fiche TMDB ${o.tmdb_id} illisible (${err.message})`); }
+  }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1419,7 +1424,7 @@ async function enrichWithMaxblizz({ finalResults, monthStart, monthEnd, cache, o
 
 async function updateVOD() {
   const t0 = Date.now();
-  log('🎬  updateVOD v8.8 — démarrage...');
+  log('🎬  updateVOD v8.9 — démarrage...');
   if (DRY_RUN)  log('   ⚙️  Mode --dry-run actif : aucune écriture du JSON final');
   if (VERBOSE)  log('   ⚙️  Mode --verbose actif : logs détaillés');
   log('');
@@ -1588,8 +1593,12 @@ async function updateVOD() {
   await enrichWithBingebase({ finalResults, monthStart, monthEnd, cache });
 
   // ─── Phase 5 : Triangulation AlloCiné ────────────────────────────────────────
-  if (ALLOCINE_ACTIF) await enrichWithAllocine({ finalResults, monthStart, monthEnd, cache });
-  else log('\n  ⏸️   AlloCiné : en pause (pages VOD supprimées du site)');
+  // Une panne d'AlloCiné ne doit jamais empêcher la mise à jour
+  if (ALLOCINE_ACTIF) {
+    try { await enrichWithAllocine({ finalResults, monthStart, monthEnd, cache }); }
+    catch (err) { console.warn(`     ⚠️  AlloCiné sauté : ${err.message}`); }
+  }
+  await ajouterOverrides({ finalResults, monthStart, monthEnd, cache, overrides });
 
   // ─── Phase 6 : Scoring de confiance final ────────────────────────────────────
   log('\n  🎯  Calcul des scores de confiance :');
