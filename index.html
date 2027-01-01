@@ -185,7 +185,7 @@ button.image.passe { background: #6D6A7E; color: #0D1233; }
 .lien:hover { color: #FFD98F; }
 
 .deja { margin-top: 26px; padding-top: 40px; border-top: 1px solid var(--trait); }
-.deja h3, .idees h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
+.deja h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
 .deja p { margin-top: 6px; color: var(--texte-doux); max-width: 60ch; }
 .rangee { display: flex; gap: 16px; margin: 22px calc(-1 * var(--marge)) 0; padding: 4px var(--marge) 14px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--marge); scrollbar-color: #3A4177 transparent; }
 .rangee li { flex: 0 0 128px; scroll-snap-align: start; }
@@ -209,23 +209,6 @@ button.image.passe { background: #6D6A7E; color: #0D1233; }
 .ticket small { margin-top: 10px; font-size: 1.05rem; line-height: 1.35; }
 
 /* ---------- Chercher ---------- */
-.chercher { padding: 84px 0 0; }
-.champ { display: flex; gap: 10px; margin-top: 24px; max-width: 760px; }
-.champ .saisie { position: relative; flex: 1; }
-.champ .ico { position: absolute; left: 16px; top: 50%; margin-top: -10px; color: #5B608C; pointer-events: none; }
-.champ input[type=search] { width: 100%; height: 56px; padding: 0 16px 0 48px; border: 0; border-radius: 6px; background: #fff; color: var(--encre); font-size: 1.1rem; appearance: none; }
-.champ input::placeholder { color: #666A8A; }
-.bascule { display: flex; padding: 4px; border-radius: 6px; background: #05071A; }
-.bascule label { display: flex; cursor: pointer; }
-.bascule span { display: flex; align-items: center; padding: 0 18px; min-height: 48px; border-radius: 4px; font-weight: 600; }
-.bascule input { position: absolute; opacity: 0; pointer-events: none; }
-.bascule input:checked + span { background: var(--plexi); color: var(--encre); }
-.bascule input:focus-visible + span { outline: 3px solid var(--neon); outline-offset: 2px; }
-.idees { margin-top: 34px; }
-.idees > p { margin-top: 4px; color: var(--texte-doux); }
-.idees > p:empty { display: none; }
-.resultats { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 28px 18px; margin-top: 22px; }
-.plus { margin-top: 32px; }
 
 /* ---------- Aide ---------- */
 .aide { padding: 84px 0; }
@@ -246,6 +229,7 @@ button.image.passe { background: #6D6A7E; color: #0D1233; }
 
 .bas { padding: 32px 0 40px; border-top: 1px solid var(--trait); color: var(--texte-doux); font-size: .95rem; }
 .bas a { color: var(--texte); }
+.credits summary { cursor: pointer; } .credits p { margin-top: 6px; max-width: 34em; }
 .bas .cadre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; }
 
 /* ---------- Fiche d'un film ---------- */
@@ -301,10 +285,6 @@ dialog::backdrop { background: rgba(4,6,22,.82); }
   .guichet .cadre { grid-template-columns: 1fr; gap: 30px; }
   .ticket { min-height: 140px; } .ticket .corps { padding-left: 30px; } .ticket .talon { width: 66px; } .ticket .talon span { font-size: 1.8rem; }
   .sous-facade { gap: 10px; margin-top: 20px; } .sous-facade .bouton { flex: 1 1 100%; }
-  .champ { flex-direction: column; } .bascule label { flex: 1; } .bascule span { flex: 1; justify-content: center; }
-  .chercher { padding: 56px 0 0; }
-  .resultats { grid-template-columns: repeat(3, 1fr); gap: 22px 12px; }
-  .resultats .petite b { font-size: .92rem; }
   .fiche { width: 100vw; max-height: 94dvh; margin: auto 0 0; border-radius: 14px 14px 0 0; }
   .contenu { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
   .actions .bouton { flex: 1 1 100%; }
@@ -324,7 +304,7 @@ dialog::backdrop { background: rgba(4,6,22,.82); }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3 9h4.500M3 15h4.500M16.500 9H21M16.500 15H21"/></symbol>
   <symbol id="i-croix" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
-  <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M20 20l-4.800-4.800"/></symbol>
+  <symbol id="i-aide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.300a2.700 2.700 0 1 1 4 2.400c-.8.450-1.300 1-1.300 1.900v.4M12 17v.01"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="i-lecture" viewBox="0 0 24 24"><path d="M7 4.500l12 7.500-12 7.500z"/></symbol>
 </svg>
@@ -333,7 +313,6 @@ dialog::backdrop { background: rgba(4,6,22,.82); }
   <div class="cadre">
     <nav aria-label="Menu">
       <a href="#predictions">Prédictions VOD</a>
-      <a href="#chercher">Chercher un film</a>
       <a href="#aide">Aide</a>
     </nav>
     <a class="bouton" href="https://discord.gg/mej5QrpnNb" target="_blank" rel="noopener">Demander un accès</a>
@@ -394,26 +373,6 @@ dialog::backdrop { background: rgba(4,6,22,.82); }
     </div>
   </section>
 
-  <section class="chercher" id="chercher">
-    <div class="cadre">
-      <h2>Chercher un film ou une série</h2>
-      <p class="chapeau">Pour lire le résumé et voir la bande-annonce. La liste vient de TMDB, qui recense tous les films : ce n'est pas le catalogue du serveur.</p>
-      <form class="champ" id="formulaire" role="search">
-        <div class="saisie"><svg class="ico" aria-hidden="true"><use href="#i-loupe"/></svg><label class="cache" for="saisie">Titre du film ou de la série</label><input type="search" id="saisie" placeholder="Titre du film ou de la série" autocomplete="off" enterkeyhint="search"></div>
-        <div class="bascule" role="radiogroup" aria-label="Type">
-          <label><input type="radio" name="type" value="movie" checked><span>Films</span></label>
-          <label><input type="radio" name="type" value="tv"><span>Séries</span></label>
-        </div>
-      </form>
-      <div class="idees">
-        <h3 id="idTitre" aria-live="polite">Populaires en ce moment</h3>
-        <p id="idNote"></p>
-        <ul class="resultats" id="resultats"></ul>
-        <button class="bouton creux plus" id="plus" type="button" hidden>Voir plus de titres</button>
-      </div>
-    </div>
-  </section>
-
   <section class="aide" id="aide">
     <div class="cadre">
       <div>
@@ -438,11 +397,11 @@ dialog::backdrop { background: rgba(4,6,22,.82); }
   </section>
 </main>
 
-<footer class="bas"><div class="cadre"><span>Cinoche FR</span><a href="https://etat.cinochefr.xyz/status/cinoche-fr" target="_blank" rel="noopener">État des services</a><span>Affiches et fiches fournies par TMDB. Ce site n'est ni approuvé ni certifié par TMDB.</span></div></footer>
+<footer class="bas"><div class="cadre"><span>Cinoche FR</span><a href="https://etat.cinochefr.xyz/status/cinoche-fr" target="_blank" rel="noopener">État des services</a><details class="credits"><summary>Crédits</summary><p>Affiches et fiches fournies par TMDB. Ce site n'est ni approuvé ni certifié par TMDB.</p></details></div></footer>
 
 <nav class="barre" aria-label="Raccourcis">
   <a href="#predictions"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg>Prédictions</a>
-  <a href="#chercher"><svg class="ico" aria-hidden="true"><use href="#i-loupe"/></svg>Chercher</a>
+  <a href="#aide"><svg class="ico" aria-hidden="true"><use href="#i-aide"/></svg>Aide</a>
   <a class="bouton" href="https://discord.gg/mej5QrpnNb" target="_blank" rel="noopener">Demander un accès</a>
 </nav>
 
@@ -622,41 +581,8 @@ dialog::backdrop { background: rgba(4,6,22,.82); }
     if (['#predictions', '#catalog'].includes(location.hash)) $('predictions').scrollIntoView();
   }
 
-  // ---------- Recherche et idées ----------
-  let page = 1, demande = 0, minut;
-  const type = () => document.querySelector('input[name=type]:checked').value;
-  const anneeDe = i => (i.release_date || i.first_air_date || '').slice(0, 4);
+  const anneeDe = i => (i.release_date || '').slice(0, 4);
   const note = v => v ? v.toFixed(1).replace('.', ',') + ' sur 10' : '';
-  function carteTitre(i, media) {
-    const titre = insec(i.title || i.name || 'Sans titre');
-    return el('li', { 'data-id': i.id }, el('button', { class: 'petite', type: 'button', onclick: () => ouvrirFiche(i.id, media) }, affiche(i.poster_path, 'w342'), el('b', {}, titre), el('span', {}, [anneeDe(i), note(i.vote_average)].filter(Boolean).join(', '))));
-  }
-  async function chercher(suite = false) {
-    const moi = ++demande, q = $('saisie').value.trim(), media = type();
-    if (q.length === 1) return;
-    page = suite ? page + 1 : 1; $('plus').disabled = true;
-    try {
-      const url = q ? `${TMDB}/search/${media}?query=${encodeURIComponent(q)}&` : `${TMDB}/${media}/popular?`;
-      const r = await fetch(`${url}api_key=${CLE}&language=fr-FR&page=${page}`); if (!r.ok) throw new Error(r.status);
-      const d = await r.json(); if (moi !== demande) return;
-      const pris = q || suite ? d.results : d.results.slice(0, 12);
-      $('idTitre').textContent = q ? (d.total_results ? `${d.total_results} résultat${d.total_results > 1 ? 's' : ''} pour « ${q} »` : `Rien trouvé pour « ${q} »`) : 'Populaires en ce moment';
-      $('idNote').textContent = q ? (d.total_results ? '' : `Vérifie le titre, ou cherche dans les ${media === 'movie' ? 'séries' : 'films'}.`) : '';
-      if (!suite) $('resultats').replaceChildren();
-      const deja = new Set([...$('resultats').children].map(li => li.dataset.id));
-      $('resultats').append(...(suite && !q && page === 2 ? [...premiers.slice(12), ...pris] : pris).map(i => carteTitre(i, media)).filter(li => !deja.has(li.dataset.id)));
-      if (!q && !suite) premiers = d.results;
-      $('plus').hidden = page >= Math.min(d.total_pages, 20);
-    } catch { if (moi === demande) { $('idNote').textContent = 'La recherche ne répond pas. Vérifie ta connexion, puis réessaie.'; $('plus').hidden = true; } }
-    $('plus').disabled = false;
-  }
-  let premiers = [];
-  $('formulaire').addEventListener('submit', e => { e.preventDefault(); clearTimeout(minut); chercher(); $('saisie').blur(); });
-  $('saisie').addEventListener('input', () => { clearTimeout(minut); minut = setTimeout(chercher, 350); });
-  document.querySelectorAll('input[name=type]').forEach(r => r.addEventListener('change', () => chercher()));
-  $('plus').addEventListener('click', () => chercher(true));
-  const veille = new IntersectionObserver(e => { if (e[0].isIntersecting) { veille.disconnect(); if (!$('resultats').children.length) chercher(); } }, { rootMargin: '900px' });
-  veille.observe($('chercher'));
 
   // ---------- Fiche ----------
   const fiche = $('fiche');
