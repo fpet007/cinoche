@@ -1,29 +1,5 @@
 [
   {
-    "title": "La Dernière Patiente",
-    "plex_release": "1 janvier 2027",
-    "tmdb_id": 1084815,
-    "poster_path": "/qnupAunP3yOuhLN6qPJ6uh5K3Zi.jpg",
-    "original_title": "La Dernière Patiente",
-    "cinema_date": "2 septembre 2026",
-    "vote_average": 6.5,
-    "vote_count": 12,
-    "genres": [
-      "Drame"
-    ],
-    "is_french": true,
-    "source": "allocine",
-    "confidence": {
-      "level": "high",
-      "score": 0.8,
-      "sources": [
-        "allocine"
-      ]
-    },
-    "tier": "niche",
-    "lead_studio": null
-  },
-  {
     "title": "Violent Night 2",
     "plex_release": "5 janvier 2027",
     "tmdb_id": 1078446,
@@ -207,7 +183,7 @@
     "original_title": "INK",
     "cinema_date": "6 janvier 2027",
     "vote_average": 6.3,
-    "vote_count": 15,
+    "vote_count": 16,
     "genres": [
       "Histoire",
       "Drame"
@@ -490,7 +466,7 @@
     "original_title": "Hexed",
     "cinema_date": "25 novembre 2026",
     "vote_average": 6.5,
-    "vote_count": 153,
+    "vote_count": 152,
     "genres": [
       "Animation",
       "Aventure",
